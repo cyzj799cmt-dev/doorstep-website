@@ -8,12 +8,13 @@
 Builds four variants of the site:
   site/                         the normal build (highlights on), what you deploy
   .test-build/hidden/           SHOW_PLACEHOLDER_HIGHLIGHTS=False, for the second screenshot set
-  .test-build/wired/            gtm_id + form_endpoint set to test values, for consent and submit tests
+  .test-build/wired/            form_endpoint set to a test value, for submit tests
   .test-build/bp/doorstep/      BASE_PATH=/doorstep/, as on a GitHub project page
 serves each with Python's http.server, and writes tests/results.md.
 Exit code 1 if anything fails.
 """
 import argparse
+import concurrent.futures
 import functools
 import http.server
 import json
@@ -39,7 +40,26 @@ import build  # noqa: E402
 
 RESULTS = []
 CONSENT_SET = ("localStorage.setItem('doorstep_consent', JSON.stringify("
-               "{v:1,analytics:false,marketing:false,date:'2026-10-19'}))")
+               "{v:2,analytics:%s,maps:false,date:'2026-10-19'}))")
+GTM_ID, GA_ID = "GTM-54QLQVBD", "G-12QPRTB01E"
+HERO = 'a[href="#brief"][data-cta="send_dates"][data-loc="hero"]'
+# Stands in for the real container: sets the GA cookie, sends a page view, fires student_dates_click from a click
+# trigger on the hero selector (deliberately without a page filter), and sends one hit when the page closes.
+MOCK_GTM = """
+(function(){
+  window.__gtmLoads = (window.__gtmLoads || 0) + 1;
+  document.cookie = '_ga=GA1.1.1.1; path=/'; document.cookie = '_ga_12QPRTB01E=GS1.1.1; path=/';
+  function hit(name){
+    if (window['ga-disable-G-12QPRTB01E']) return;
+    navigator.sendBeacon('https://www.google-analytics.com/g/collect?en=' + name + '&dl=' + encodeURIComponent(location.href));
+  }
+  hit('page_view');
+  document.addEventListener('click', function(e){
+    if (e.target.closest('a[href="#brief"][data-cta="send_dates"][data-loc="hero"]')) hit('student_dates_click');
+  });
+  window.addEventListener('pagehide', function(){ hit('user_engagement'); });
+})();
+"""
 DL_LOG = """
 (function(){
   var dl = window.dataLayer = window.dataLayer || [];
@@ -266,11 +286,22 @@ def test_content(site_dir):
 
 # ----------------------------------------------------------------------------- browser tests
 
-def ctx(browser, w=1440, h=900, consent=True, js=True, log=False, **kw):
+def google(c, reqs=None):
+    """Intercept every Google host, so no test ever reaches the real container or property."""
+    def handle(route):
+        url = route.request.url
+        if reqs is not None:
+            reqs.append(url)
+        route.fulfill(status=200, body=MOCK_GTM if "/gtm.js" in url else "", content_type="application/javascript")
+    c.route(re.compile(r"^https://[^/]*(googletagmanager|google-analytics|analytics\.google|doubleclick|googlesyndication|google)\.(com|net)/"), handle)
+
+
+def ctx(browser, w=1440, h=900, consent=True, js=True, log=False, analytics=False, reqs=None, **kw):
     c = browser.new_context(viewport={"width": w, "height": h}, reduced_motion="reduce", java_script_enabled=js,
                             locale="en-US", **kw)
+    google(c, reqs)
     if consent:
-        c.add_init_script(CONSENT_SET)
+        c.add_init_script(CONSENT_SET % ("true" if analytics else "false"))
     if log:
         c.add_init_script(DL_LOG)
     return c
@@ -419,7 +450,7 @@ def test_interactions(browser, base, wired):
     record("interact", "partners disclosure opens inside the mobile menu", p.is_visible("#sub-partners a"))
     c.close()
 
-    c = ctx(browser, 1440, 900)
+    c = ctx(browser, 1440, 900, analytics=True)
     p = c.new_page()
     p.goto(base + "/")
     p.click(".sub-toggle")
@@ -437,7 +468,7 @@ def test_interactions(browser, base, wired):
            p.evaluate("document.querySelector('details[data-q]').open") and dl and "question_id" in dl[0])
 
     # Copy link
-    c2 = ctx(browser, 1440, 900, permissions=["clipboard-read", "clipboard-write"])
+    c2 = ctx(browser, 1440, 900, analytics=True, permissions=["clipboard-read", "clipboard-write"])
     p2 = c2.new_page()
     p2.goto(base + "/students/")
     p2.click("[data-copy]")
@@ -448,7 +479,6 @@ def test_interactions(browser, base, wired):
     c2.close()
 
     # Map facade
-    p.route("https://www.google.com/**", lambda r: r.fulfill(status=200, body="<html></html>", content_type="text/html"))
     p.goto(base + "/contact/")
     before = p.evaluate("document.querySelectorAll('.map iframe').length")
     p.click("[data-map-load]")
@@ -486,7 +516,7 @@ def test_interactions(browser, base, wired):
     c.close()
 
     # Valid submit with a mocked endpoint (wired build)
-    c = ctx(browser, 1440, 900, log=True)
+    c = ctx(browser, 1440, 900, log=True, analytics=True)
     p = c.new_page()
     posted = []
 
@@ -520,34 +550,6 @@ def test_interactions(browser, base, wired):
     record("interact", "submission includes hidden fields (form_id, utm_*, referrer) and the honeypot", hp_ok)
     c.close()
 
-    # Consent: reject loads no Google tags, accept loads them
-    for choice in ("reject", "accept"):
-        c = ctx(browser, 1440, 900, consent=False)
-        p = c.new_page()
-        reqs = []
-        p.route("https://www.googletagmanager.com/**", lambda r: (reqs.append(r.request.url), r.fulfill(status=200, body="")))
-        p.route("https://www.google-analytics.com/**", lambda r: (reqs.append(r.request.url), r.fulfill(status=200, body="")))
-        p.goto(wired + "/")
-        shown = p.is_visible("#consent")
-        before = len(reqs)
-        p.click(f"[data-consent={choice}]")
-        p.wait_for_timeout(600)
-        stored = p.evaluate("JSON.parse(localStorage.getItem('doorstep_consent'))")
-        if choice == "reject":
-            record("interact", "consent banner shows on first visit; nothing loads before a choice", shown and before == 0)
-            record("interact", "Reject: no GTM/GA requests, choice stored with a date",
-                   not reqs and stored and stored["analytics"] is False and stored.get("date"), reqs)
-            p.goto(wired + "/students/")
-            p.wait_for_timeout(300)
-            record("interact", "Reject persists across pages (banner hidden, still no requests)",
-                   not p.is_visible("#consent") and not reqs)
-            p.click("[data-consent-open]")
-            record("interact", "footer 'Cookie settings' reopens the banner", p.is_visible("#consent"))
-        else:
-            record("interact", "Accept: GTM loads (verified by network interception)",
-                   any("gtm.js?id=GTM-TEST123" in u for u in reqs), reqs)
-        c.close()
-
     # Banner sits above the sticky bar on mobile
     c = ctx(browser, 390, 844, consent=False)
     p = c.new_page()
@@ -570,6 +572,168 @@ def test_interactions(browser, base, wired):
     maplink = p.is_visible("a[href*='maps/search']")
     record("interact", "JS off: navigation visible, forms have action/method/required, map link works",
            nav_ok and js_only_hidden and form["req"] >= 6 and form["method"] == "post" and maplink, form)
+    c.close()
+
+
+def hits(reqs, name):
+    return [u for u in reqs if "/g/collect" in u and f"en={name}" in u]
+
+
+def test_consent(browser, base, wired):
+    """GTM and consent, with the container mocked. Nothing here reaches Google."""
+    sec = "consent"
+    # Every page: no request before a choice, one container and no direct GA4 after an opt-in
+    early, load_bad, noscript = [], [], []
+    for pid, lang, url in pages(base) + [("404", "en", base + "/404.html")]:
+        for state in ("none", "accepted"):
+            reqs = []
+            c = ctx(browser, consent=state == "accepted", analytics=True, reqs=reqs)
+            p = c.new_page()
+            p.goto(url)
+            p.wait_for_timeout(60)
+            if state == "none":
+                if reqs or p.evaluate("document.cookie"):
+                    early.append(f"{pid}/{lang}: {reqs}")
+            else:
+                gtm = [u for u in reqs if "googletagmanager.com" in u]
+                if gtm != [f"https://www.googletagmanager.com/gtm.js?id={GTM_ID}"] or p.evaluate("window.__gtmLoads") != 1:
+                    load_bad.append(f"{pid}/{lang}: {gtm}")
+            if "googletagmanager.com/ns.html" in p.content():
+                noscript.append(pid)
+            c.close()
+    record(sec, "all pages and 404: no Google request and no cookie before a choice", not early, early[:5])
+    record(sec, f"all pages and 404: {GTM_ID} loads exactly once after an opt-in, GA4 is never loaded directly", not load_bad, load_bad[:5])
+    record(sec, "no GTM noscript iframe (it would load without consent)", not noscript, noscript[:5])
+
+    # Reject
+    reqs = []
+    c = ctx(browser, consent=False, reqs=reqs)
+    p = c.new_page()
+    p.goto(base + "/")
+    record(sec, "banner shows on the first visit", p.is_visible("#consent"))
+    p.click("[data-consent=reject]")
+    p.goto(base + "/students/")
+    p.click(HERO)
+    p.reload()
+    p.wait_for_timeout(200)
+    st = p.evaluate("JSON.parse(localStorage.getItem('doorstep_consent'))")
+    events = p.evaluate("window.dataLayer.filter(e => e.event).length")
+    record(sec, "Reject: stored with a date, kept across pages and reloads, no request, no cookie, no event queued",
+           not reqs and st["analytics"] is False and st["maps"] is False and st["date"] and not p.is_visible("#consent")
+           and not p.evaluate("document.cookie") and events == 0, [reqs, st, events])
+    # Change of mind: opt in later from the footer
+    p.click("[data-consent-open]")
+    record(sec, "'Cookie settings' reopens the banner and moves focus to it",
+           p.is_visible("#consent") and p.evaluate("document.activeElement.dataset.consent === 'reject'"))
+    p.click("[data-consent=accept]")
+    p.wait_for_timeout(200)
+    record(sec, "opting in later loads GTM once, without a replay of earlier clicks",
+           len([u for u in reqs if "gtm.js" in u]) == 1 and not hits(reqs, "student_dates_click")
+           and not p.evaluate("window.dataLayer.some(e => e.event && e.event !== 'gtm.js')"), reqs)
+    c.close()
+
+    # Accept, reload, withdraw
+    reqs = []
+    c = ctx(browser, consent=False, reqs=reqs)
+    p = c.new_page()
+    p.goto(base + "/?utm_source=esn_group&utm_medium=whatsapp&utm_campaign=autumn&utm_content=a1&utm_term=t1")
+    p.click("[data-consent=accept]")
+    p.wait_for_timeout(200)
+    landing = hits(reqs, "page_view")
+    record(sec, "UTMs stay in the address when GTM loads on the landing page",
+           len(landing) == 1 and all(k in landing[0] for k in ("esn_group", "whatsapp", "autumn", "a1", "t1")), landing)
+    dl = p.evaluate("window.dataLayer.map(e => e[0] ? [].slice.call(e) : e)")
+    upd = [e[2] for e in dl if isinstance(e, list) and e[:2] == ["consent", "update"]]
+    dflt = [e[2] for e in dl if isinstance(e, list) and e[:2] == ["consent", "default"]]
+    order = [i for i, e in enumerate(dl) if isinstance(e, dict) and e.get("event") == "gtm.js"]
+    record(sec, "consent defaults to denied; only analytics_storage is ever granted, before GTM starts",
+           len(dflt) == 1 and all(dflt[0][k] == "denied" for k in ("ad_storage", "ad_user_data", "ad_personalization", "analytics_storage"))
+           and upd == [{"analytics_storage": "granted"}] and order and order[0] == len(dl) - 1, dl)
+    p.click("[data-consent-open]")
+    p.click("[data-consent=accept]")
+    p.wait_for_timeout(150)
+    record(sec, "accepting twice does not load GTM twice", len([u for u in reqs if "gtm.js" in u]) == 1)
+    other = c.new_page()
+    other.goto(base + "/parents/")
+    other.wait_for_timeout(150)
+    p.goto(base + "/students/")
+    p.wait_for_timeout(150)
+    record(sec, "acceptance is remembered on the next page", not p.is_visible("#consent") and p.evaluate("window.__gtmLoads") == 1)
+    del reqs[:]
+    p.click("[data-consent-open]")
+    with p.expect_navigation():
+        p.click("[data-consent=reject]")
+    p.wait_for_timeout(300)
+    record(sec, "withdrawal: page reloads without GTM, GA cookies deleted, no closing hit sent",
+           not reqs and not p.evaluate("document.cookie") and p.evaluate("window.__gtmLoads === undefined"), [reqs, p.evaluate("document.cookie")])
+    other.wait_for_timeout(100)
+    off = other.evaluate(f"window['ga-disable-{GA_ID}']")
+    other.goto(base + "/about/")
+    other.wait_for_timeout(100)
+    record(sec, "withdrawal also switches analytics off in other open tabs", off is True and not reqs, [off, reqs])
+    p.go_back()
+    p.wait_for_timeout(200)
+    record(sec, "going back after a withdrawal does not bring analytics back", not reqs, reqs)
+    c.close()
+
+    # Settings panel: maps only, analytics only, and an old stored choice
+    for a, m in ((False, True), (True, False)):
+        reqs = []
+        c = ctx(browser, consent=False, reqs=reqs)
+        p = c.new_page()
+        p.goto(base + "/contact/")
+        p.click("[data-consent=settings]")
+        p.set_checked("#consent-analytics", a)
+        p.set_checked("#consent-maps", m)
+        p.click("[data-consent=save]")
+        p.wait_for_timeout(250)
+        gtm, maps = any("gtm.js" in u for u in reqs), any("google.com/maps" in u for u in reqs)
+        record(sec, f"settings: {'analytics' if a else 'maps'} only loads {'GTM and no map' if a else 'the map and no GTM'}",
+               gtm == a and maps == m, reqs)
+        c.close()
+    reqs = []
+    c = ctx(browser, consent=False, reqs=reqs)
+    c.add_init_script("localStorage.setItem('doorstep_consent', JSON.stringify({v:1,analytics:true,marketing:true}))")
+    p = c.new_page()
+    p.goto(base + "/")
+    record(sec, "a choice stored under the old wording is asked again", p.is_visible("#consent") and not reqs)
+    c.close()
+
+    # Student CTA
+    en = (ROOT / "site" / "students" / "index.html").read_text(encoding="utf-8")
+    links = re.findall(r'<a[^>]*href="#brief"[^>]*data-cta="send_dates"[^>]*data-loc="hero"[^>]*>([^<]*)</a>', en)
+    record(sec, "exactly one English hero link matches the GTM selector, labelled 'Send my dates'", links == ["Send my dates"], links)
+    others = [str(f.relative_to(ROOT / "site")) for f in (ROOT / "site").rglob("*.html")
+              if 'data-cta="send_dates"' in f.read_text(encoding="utf-8")]
+    record(sec, "no other page carries that selector, Polish included", others == ["students/index.html"], others)
+    source = (ROOT / "src" / "static" / "assets" / "site.js").read_text(encoding="utf-8")
+    record(sec, "site code never sends student_dates_click itself",
+           not re.search(r"track\(\s*'student_dates_click|event:\s*'student_dates_click", source))
+    reqs = []
+    c = ctx(browser, analytics=True, reqs=reqs)
+    p = c.new_page()
+    p.goto(wired + "/students/")
+    p.click(HERO)
+    p.wait_for_timeout(100)
+    one = len(hits(reqs, "student_dates_click"))
+    dup = p.evaluate("window.dataLayer.filter(e => e.event === 'cta_click').length")
+    record(sec, "hero click: one student_dates_click, no second data-layer event, address ends in #brief",
+           one == 1 and dup == 0 and p.url.endswith("/students/#brief"), [one, dup, p.url])
+    p.reload()
+    p.goto(wired + "/students/#brief")
+    p.click("#brief .btn-submit")                      # empty submit
+    p.fill("#brief [name=name]", "Synthetic Person")
+    p.fill("#brief [name=contact]", "synthetic@example.com")
+    p.click("#brief .btn-submit")
+    if p.query_selector("[data-copy]"):
+        p.click("[data-copy]")
+    p.goto(wired + "/pl/studenci/")
+    p.click("a[href='#brief'][data-loc=hero]")
+    p.wait_for_timeout(150)
+    record(sec, "no student_dates_click from #brief on load, the submit button, other links or the Polish page",
+           len(hits(reqs, "student_dates_click")) == 1, hits(reqs, "student_dates_click"))
+    sent = " ".join(reqs) + json.dumps(p.evaluate("window.dataLayer.filter(e => e.event)"))
+    record(sec, "form contents never reach a Google request or the data layer", "ynthetic" not in sent)
     c.close()
 
 
@@ -616,7 +780,8 @@ def test_layout(browser, url_pages):
 def test_gsap(browser, base):
     """With motion allowed, GSAP loads and below-the-fold content ends visible."""
     c = browser.new_context(viewport={"width": 1440, "height": 900})
-    c.add_init_script(CONSENT_SET)
+    google(c)
+    c.add_init_script(CONSENT_SET % "false")
     p = c.new_page()
     p.goto(base + "/")
     p.wait_for_timeout(800)
@@ -661,8 +826,7 @@ def main():
     run_build([])
     tb = ROOT / ".test-build"
     run_build(["--out", str(tb / "hidden"), "--no-highlights"])
-    run_build(["--out", str(tb / "wired")], {"DOORSTEP_GTM_ID": "GTM-TEST123",
-                                               "DOORSTEP_FORM_ENDPOINT": "https://forms.example.test/f/doorstep"})
+    run_build(["--out", str(tb / "wired")], {"DOORSTEP_FORM_ENDPOINT": "https://forms.example.test/f/doorstep"})
     run_build(["--out", str(tb / "bp" / "doorstep"), "--base-path", "/doorstep/"])
 
     servers = [serve(ROOT / "site", 8811), serve(tb / "hidden", 8812), serve(tb / "wired", 8813), serve(tb / "bp", 8814)]
@@ -675,23 +839,25 @@ def main():
     test_links(tb / "bp" / "doorstep", bp + "/doorstep", "/doorstep/", "base path /doorstep/")
     test_content_hidden(tb / "hidden")
 
-    with sync_playwright() as pw:
-        browser = pw.chromium.launch()
-        if not args.quick:
-            print("Screenshots…")
-            n = screenshots(browser, main_pages, SHOTS)
-            n += screenshots(browser, pages(hidden), SHOTS / "no-highlights")
-            record("screens", f"{n} full-page screenshots at 390×844 and 1440×900 (with and without highlights)", True)
-        print("Accessibility…")
-        test_axe(browser, main_pages)
-        print("Keyboard…")
-        test_keyboard(browser, base)
-        print("Interactions…")
-        test_interactions(browser, base, wired)
-        test_gsap(browser, base)
-        print("Layout…")
-        test_layout(browser, main_pages)
-        browser.close()
+    def shots(browser):
+        n = screenshots(browser, main_pages, SHOTS)
+        n += screenshots(browser, pages(hidden), SHOTS / "no-highlights")
+        record("screens", f"{n} full-page screenshots at 390×844 and 1440×900 (with and without highlights)", True)
+
+    def job(fn, *a):
+        # one browser per section: the sections share nothing, so they can run side by side
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            fn(browser, *a)
+            browser.close()
+
+    jobs = [(test_consent, base, wired), (test_axe, main_pages), (test_layout, main_pages), (test_keyboard, base),
+            (test_interactions, base, wired), (test_gsap, base)] + ([] if args.quick else [(shots,)])
+    print("Browser checks…")
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        for f in [pool.submit(job, *j) for j in jobs]:
+            f.result()
+    RESULTS.sort(key=lambda r: ["content", "links", "a11y", "keyboard", "consent", "interact", "layout", "screens"].index(r["section"]))
     for s in servers:
         s.shutdown()
     fails = write_results(started)

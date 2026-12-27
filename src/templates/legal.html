@@ -15,6 +15,31 @@
       {{ ui.para('[[fill:' ~ c.body_key ~ ']]') }}
     </section>
     {% endfor %}
+    {% if c.cookies %}{% set k = c.cookies %}
+    <section id="cookies" aria-labelledby="cookies-h">
+      <h2 id="cookies-h">{{ k.title }}</h2>
+      {{ ui.paras(k.text) }}
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="cookies-h">
+        <table class="price-table">
+          <caption class="vh">{{ k.title }}</caption>
+          <thead><tr>{% for h in k.head %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead>
+          <tbody>
+          {% for r in k.rows %}
+            <tr><th scope="row">{{ r.name }}</th><td>{{ r.when }}</td><td>{{ r.why }}</td><td>{{ r.kept }}</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% for s in k.parts %}
+      <h3>{{ s.title }}</h3>
+      {{ ui.paras(s.text) }}
+      {% endfor %}
+      <p class="js-only"><button type="button" class="btn btn-secondary" data-consent-open>{{ common.footer.cookie_settings }}</button></p>
+      <h3>{{ k.review_title }}</h3>
+      <p>{{ k.review_intro }}</p>
+      {{ ui.bullets(k.review, 'plain-list') }}
+    </section>
+    {% endif %}
   </div>
 </div>
 {% endblock %}

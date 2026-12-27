@@ -70,7 +70,7 @@ Every template marks its sections with the JTBD line or pain point they answer, 
 2. In the repo: **Settings → Pages → Source: GitHub Actions**.
 3. Every push to `main` runs `.github/workflows/deploy.yml`, which builds with the right base path and publishes `site/`.
 4. Optional repository **variables** (Settings → Secrets and variables → Actions → Variables) override CONFIG without editing code:
-   `DOORSTEP_SITE_URL`, `DOORSTEP_FORM_ENDPOINT`, `DOORSTEP_GTM_ID`, `DOORSTEP_GA4_ID`, and any other `DOORSTEP_<KEY>`.
+   `DOORSTEP_SITE_URL`, `DOORSTEP_FORM_ENDPOINT`, `DOORSTEP_GTM_ID`, and any other `DOORSTEP_<KEY>`.
 5. Custom domain: add it under Settings → Pages, then set `site_url` (or `DOORSTEP_SITE_URL`) to `https://your-domain`.
 
 Until `site_url` is set, every page is `noindex` and `robots.txt` disallows crawling, so a half-finished site stays out of Google.
@@ -88,18 +88,30 @@ With JavaScript off, the form posts directly. Configure the service's redirect t
 
 ## Measurement
 
-GTM (`gtm_id`) or GA4 (`ga4_id`), whichever is filled; GTM wins if both are. Consent Mode v2 defaults everything to
-`denied`, and no Google script loads until the visitor accepts. The banner stores the choice in `localStorage`
-(`doorstep_consent`, with a date), and "Cookie settings" in the footer reopens it.
+Google Tag Manager (`gtm_id`, GTM-54QLQVBD) is the only tag the site loads. GA4 (G-12QPRTB01E) is a tag inside that
+container. `ga4_id` in `build.py` never loads anything: it names the property to switch off when someone withdraws.
 
-Data-layer events (snake_case parameters, never form contents): `door_click`, `cta_click`, `whatsapp_click`,
-`email_click`, `phone_click`, `booking_click`, `form_start`, `form_error`, `generate_lead` (`form_id`, `persona`, `lang`),
-`lang_switch`, `faq_open`, `guide_read`, `map_load`, `share_copy`.
+**Consent.** The banner stores `{v, analytics, maps, date}` in `localStorage` (`doorstep_consent`), and "Cookie settings"
+in the footer reopens it.
 
-In GA4, mark **`generate_lead`**, **`whatsapp_click`** and **`booking_click`** as key events
-(Admin → Events → Mark as key event; with GTM, create GA4 event tags for these data-layer events first).
-Register `persona` and `form_id` as custom dimensions so leads can be reported per B01 persona
-(lena, katrin, marco, agnieszka, piotr). That is how progress on outcomes 1 and 2 shows up.
+| Choice | What happens |
+|---|---|
+| none yet, or Reject | no request to Google, no cookie, and events are dropped instead of queued |
+| Accept, or Analytics in Settings | `analytics_storage` is granted, then GTM loads once |
+| Maps in Settings | Google Maps loads on the contact page; GTM does not |
+| withdrawal | GA4 is switched off, the `_ga*` cookies are deleted and the page reloads without GTM; other open tabs switch off too |
+
+`ad_storage`, `ad_user_data` and `ad_personalization` are denied and never updated, because the banner does not ask for
+advertising. Do not add advertising tags to the container. There is no GTM `<noscript>` iframe on purpose: it would load
+without consent.
+
+**Student CTA.** GTM has a click trigger (`student_dates_click`) for
+`a[href="#brief"][data-cta="send_dates"][data-loc="hero"]`. Only the hero link on `/students/` matches it, so keep those
+three attributes. The site does not send that event, nor `cta_click` for that link. The Polish link uses `send_dates_pl`.
+
+**Data-layer events** (snake_case parameters, never form contents, only after an opt-in; GTM ignores them until a trigger
+uses them): `door_click`, `cta_click`, `whatsapp_click`, `email_click`, `phone_click`, `booking_click`, `form_start`,
+`form_error`, `generate_lead` (`form_id`, `persona`, `lang`), `lang_switch`, `faq_open`, `guide_read`, `map_load`, `share_copy`.
 
 ## Security
 
@@ -125,10 +137,11 @@ The hash covers the one-line inline script that swaps `no-js` for `js`. If you c
 
 ```bash
 pip install -r tests/requirements.txt && python -m playwright install chromium
-python tests/run_tests.py          # about 5 minutes; --quick skips screenshots
+python tests/run_tests.py          # about a minute; --quick skips screenshots
 ```
 
-It builds four variants: normal, no highlights, analytics and form wired to test values, and served under `/doorstep/`.
+It builds four variants: normal, no highlights, form wired to a test endpoint, and served under `/doorstep/`. Every Google
+host is intercepted and GTM is replaced by a mock, so the tests never touch the real container or property.
 It serves each locally and checks links and anchors, the language switch, the sitemap, axe-core on every page at
 two viewports, a keyboard-only journey, focus not hidden behind the sticky bars, the menu, the disclosure, FAQ, copy-link, the consent banner
 (verified by network interception), the map facade, form validation and submission, UTM capture, overflow at five widths,

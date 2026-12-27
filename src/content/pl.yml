@@ -85,7 +85,6 @@ common:
     first_week_content: "treść na pierwszy tydzień"
     privacy_policy_body: "treść polityki prywatności"
     terms_body: "treść regulaminu"
-    cookie_policy_body: "treść polityki cookies"
     form_endpoint: "formularz nie jest podłączony"
     gtm_id: "identyfikator kontenera GTM"
     ga4_id: "identyfikator GA4"
@@ -145,15 +144,15 @@ common:
     cookie_settings: "Ustawienia cookies"
   consent:
     title: "Pliki cookies"
-    text: "Chcemy mierzyć, które strony pomagają znaleźć mieszkanie. Nic się nie wczyta, dopóki nie wybierzesz."
+    text: "Jeśli się zgodzisz, mierzymy odwiedziny w Google Analytics i wczytujemy Mapy Google na stronie kontaktowej. Nic się nie wczyta, dopóki nie wybierzesz."
     privacy_link: "Jak przetwarzamy dane"
     accept: "Akceptuję"
     reject: "Odrzucam"
     settings: "Ustawienia"
     analytics: "Analityka"
-    analytics_hint: "Anonimowe statystyki odwiedzin (Google Analytics)."
-    marketing: "Mapy i marketing"
-    marketing_hint: "Wczytuje Mapy Google i pozwala mierzyć nasze reklamy."
+    analytics_hint: "Statystyki odwiedzin z Google Analytics, wczytywane przez Google Tag Manager. Zapisuje pliki cookies. Bez reklam."
+    maps: "Mapy"
+    maps_hint: "Wczytuje Mapy Google na stronie kontaktowej."
     save: "Zapisz mój wybór"
   checked_card:
     stamp_person: "Sprawdzone na miejscu"
@@ -1139,7 +1138,41 @@ privacy:
   title: "Polityka prywatności"
   lead: "Jak przetwarzamy Twoje dane osobowe zgodnie z RODO."
   body_key: "privacy_policy_body"
-  sections: ["Administrator danych", "Cele przetwarzania", "Podstawa prawna", "Jak długo przechowujemy dane", "Odbiorcy danych", "Twoje prawa", "Pliki cookies"]
+  sections: ["Administrator danych", "Cele przetwarzania", "Podstawa prawna", "Jak długo przechowujemy dane", "Odbiorcy danych", "Twoje prawa"]
+  cookies:
+    title: "Pliki cookies i analityka"
+    text:
+      - "Korzystamy z Google Tag Manager, który wczytuje Google Analytics 4. Oba narzędzia są wyłączone, dopóki nie zaakceptujesz analityki. Wcześniej Twoja przeglądarka niczego nie wysyła do Google Tag Manager ani Google Analytics."
+      - "Tabela pokazuje, co strona może zapisać w Twojej przeglądarce."
+    head: ["Nazwa", "Kiedy powstaje", "Do czego służy", "Jak długo zostaje"]
+    rows:
+      - {name: "doorstep_consent (pamięć lokalna)", when: "Gdy wybierzesz ustawienie w banerze cookies", why: "Zapamiętuje Twój wybór i jego datę", kept: "Do wyczyszczenia danych przeglądarki"}
+      - {name: "_ga, _ga_12QPRTB01E (pliki cookies)", when: "Dopiero po akceptacji analityki", why: "Google Analytics: odróżnia wizyty i odwiedzających za pomocą losowego numeru", kept: "Do 2 lat albo do wycofania zgody"}
+      - {name: "utm_source, utm_medium, utm_campaign, referrer (pamięć sesji)", when: "Po wejściu na stronę", why: "Zapamiętuje, z jakiego linku trafiasz na stronę, i dodaje to do wysyłanego formularza", kept: "Do zamknięcia karty"}
+      - {name: "last_who, brief (pamięć sesji)", when: "Gdy otworzysz stronę dla studentów, rodziców lub pracujących albo zmienisz formularz wyszukiwania", why: "Podpowiada dane w formularzu: daty, długość pobytu, budżet, okolicę i rodzaj mieszkania. Nigdy imienia ani danych kontaktowych", kept: "Do zamknięcia karty"}
+    parts:
+      - title: "Co otrzymuje Google Analytics"
+        text:
+          - "Jeśli zaakceptujesz analitykę, Google Analytics otrzymuje informacje o otwieranych stronach, parametrach kampanii z linku, kliknięciach (na przykład w przycisk przy formularzu dla studentów) oraz dane techniczne, takie jak przeglądarka i rodzaj urządzenia. Przy połączeniu Google przetwarza Twój adres IP."
+          - "Nie wysyłamy do Google Analytics tego, co wpisujesz w formularzach."
+      - title: "Reklamy pozostają wyłączone"
+        text:
+          - "Nie prosimy o zgodę na reklamy. Strona przekazuje Google, że zapis danych reklamowych, przekazywanie danych do celów reklamowych i personalizacja reklam są zablokowane."
+      - title: "Mapy Google"
+        text:
+          - "Mapa na stronie kontaktowej wczytuje się z serwerów Google tylko wtedy, gdy zezwolisz na mapy albo naciśniesz przycisk mapy. Google może wtedy zapisać własne pliki cookies."
+      - title: "Jak zmienić zdanie"
+        text:
+          - "W każdej chwili otwórz „Ustawienia cookies” w stopce. Gdy wycofasz zgodę na analitykę, usuniemy pliki cookies Google Analytics z tej przeglądarki i wczytamy stronę ponownie bez Google Tag Manager. Nie usuwa to danych, które Google Analytics już otrzymało."
+    review_title: "Do sprawdzenia"
+    review_intro: "Ta część opisuje działanie strony. Zanim polityka będzie kompletna, zespół lub prawnik musi ustalić:"
+    review:
+      - "Kto jest administratorem danych i jak się z nim skontaktować"
+      - "Podstawę prawną dla każdego celu"
+      - "Jak długo Google Analytics przechowuje dane (ustawienie usługi Google Analytics)"
+      - "Warunki powierzenia danych Google i przekazywanie ich poza Europejski Obszar Gospodarczy"
+      - "Czy zapisywanie parametrów kampanii i strony odsyłającej na czas sesji wymaga zgody"
+      - "Jak skorzystać ze swoich praw i złożyć skargę do organu nadzorczego"
 
 terms:
   meta:

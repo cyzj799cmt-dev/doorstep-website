@@ -3,7 +3,7 @@
 # Optional repository variables (Settings → Secrets and variables → Actions → Variables):
 #   DOORSTEP_SITE_URL       e.g. https://doorstep.example  (removes noindex: only set it when you go live)
 #   DOORSTEP_FORM_ENDPOINT  https URL of your form service
-#   DOORSTEP_GTM_ID / DOORSTEP_GA4_ID
+#   DOORSTEP_GTM_ID / DOORSTEP_GA4_ID  override the IDs in build.py (GA4 is never loaded directly)
 # Any other CONFIG key works the same way: DOORSTEP_<KEY_IN_CAPITALS>.
 name: Deploy to GitHub Pages
 
