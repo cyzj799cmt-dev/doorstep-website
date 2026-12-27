@@ -32,139 +32,34 @@ BASE_PATH = "/"                      # "/" for a custom domain or user.github.io
 USE_GSAP = True                      # minimal entrance animations (self-hosted GSAP, skipped
                                      # for prefers-reduced-motion and when JS is off)
 
+# The published address. Canonical, hreflang and sharing tags always use it, so a preview or a local build
+# never names its own host.
+CANONICAL_ROOT = "https://cyzj799cmt-dev.github.io/doorstep-website/"
+# The whole demonstration stays out of search. Only a launch decision by the team changes this.
+ALLOW_INDEXING = False
+# Offline sitemap candidate: canonical path -> date of the last significant change, e.g. "students/": "2027-02-01".
+# Add a page only after the team has approved it for launch. Written to sitemap-candidate.xml, never published.
+SITEMAP_APPROVED = {}
+
 CONFIG = {
-    # --- Website -------------------------------------------------------------
-    "site_url": "",                  # e.g. https://doorstep.example (no trailing slash)
     "og_image": "",                  # absolute URL or /assets/img/og.jpg, 1200x630
-    "search_console_verification": "",
-
-    # --- Legal entity (B01 §2: registration + OC insurance before the first paid case)
-    "legal_name": "",
-    "legal_form": "",                # e.g. sp. z o.o. or jednoosobowa działalność gospodarcza
-    "nip": "",
-    "regon": "",
-    "krs_or_ceidg": "",
-    "registered_address": "",        # filled: shown on About/Contact and centres the map
-    "oc_insurer": "",
-    "oc_policy": "",
-
-    # --- Contact ---------------------------------------------------------------
-    "email": "",
-    "phone": "",                     # E.164, e.g. +48...
-    "whatsapp": "",                  # E.164 digits for wa.me, e.g. 48123456789
-    "instagram": "",                 # full URL
-    "linkedin": "",                  # full URL
-    "booking_url": "",               # Calendly/Cal.com link; filled: replaces the call form
-    "contact_hours": "",
-    "reply_time": "",
-    "payment_methods": "",
-
-    # --- Team (six founders: names, roles, languages, photos and bios are all still to fill in) --
-    "team_1_name": "", "team_1_role": "", "team_1_languages": "",
-    "team_1_photo": "", "team_1_bio": "",
-    "team_2_name": "", "team_2_role": "", "team_2_languages": "",
-    "team_2_photo": "", "team_2_bio": "",
-    "team_3_name": "", "team_3_role": "", "team_3_languages": "",
-    "team_3_photo": "", "team_3_bio": "",
-    "team_4_name": "", "team_4_role": "", "team_4_languages": "",
-    "team_4_photo": "", "team_4_bio": "",
-    "team_5_name": "", "team_5_role": "", "team_5_languages": "",
-    "team_5_photo": "", "team_5_bio": "",
-    "team_6_name": "", "team_6_role": "", "team_6_languages": "",
-    "team_6_photo": "", "team_6_bio": "",
-    "story_founder": "",             # the founder whose confirmed flat was cancelled (B01 §1)
-    "sample_signer": "",             # first name on the sample checked-card note ("… here. I saw the flat")
-    "team_contact_students": "",     # name + channel of the person who answers students
-    "team_contact_parents": "",
-    "team_contact_professionals": "",
-    "team_contact_partners": "",
-
-    # --- Service details --------------------------------------------------------
-    "viewing_photo": "",             # path to a real viewing photo (JPEG; .webp/.avif siblings used if present)
-    "viewing_checklist": "",
-    "districts_by_campus": "",
-    "aftercare_contact": "",
-    "capacity_per_intake": "",       # optional: only if the team wants to show it
-
-    # --- Partners ---------------------------------------------------------------
-    "university_annual_fee": "",
-    "data_processing_summary": "",
-    "liability_terms": "",
-    "references": "",
-    "proposal_pdf": "",              # URL of the one-page proposal PDF
-
-    # --- Content still to write --------------------------------------------------
-    "first_week_content": "",
-    "privacy_policy_body": "",
-    "terms_body": "",
 
     # --- Forms and measurement ------------------------------------------------
-    "form_endpoint": "",             # https URL of the form service; all five forms post here
+    "form_endpoint": "",             # leave empty: the demonstration accepts no enquiries
     "gtm_id": "GTM-54QLQVBD",        # loads only after an analytics opt-in; GA4 is a tag inside this container
     "ga4_id": "G-12QPRTB01E",        # reference only: switches GA4 off on withdrawal, never loads it
 
-    # --- CONFIRM: fees and money (B01 §2) -------------------------------------
-    "fee_student": {"value": {"en": "690 PLN", "pl": "690 zł"}, "source": "B01 §2 [H]", "confirmed": False},
-    "fee_professional": {"value": {"en": "1,290 PLN", "pl": "1290 zł"}, "source": "B01 §2 [H]", "confirmed": False},
-    "fee_university_student": {"value": {"en": "290 PLN", "pl": "290 zł"}, "source": "B01 §2 [H]", "confirmed": False},
-    "fees_gross_vat": {"value": {"en": "Prices include 23% VAT.", "pl": "Ceny zawierają 23% VAT."},
-                       "source": "B01 §2 [Confirm]", "confirmed": False},
+    # --- The model's fees (B5 page sheet, 26 December 2026) -------------------
+    "fee_student": {"value": {"en": "690 PLN", "pl": "690 PLN"}, "source": "B5 page sheet", "confirmed": True},
+    "fee_professional": {"value": {"en": "1,290 PLN", "pl": "1\u00a0290 PLN"}, "source": "B5 page sheet", "confirmed": True},
     "pay_on_signing": {"value": {"en": "Paid when you sign", "pl": "Płacisz przy podpisaniu umowy"},
-                       "source": "B01 §2 [H]", "confirmed": False},
+                       "source": "B5 page sheet", "confirmed": True},
     "no_home_no_fee": {"value": {"en": "No home, no fee.", "pl": "Nie ma mieszkania, nie ma opłaty."},
-                       "source": "B01 §2 [H]", "confirmed": False},
-    "referral_fee": {"value": {"en": "50% of one month's rent per signed tenancy",
-                               "pl": "50% miesięcznego czynszu za każdą podpisaną umowę najmu"},
-                     "source": "B01 §2 [H]", "confirmed": False},
-
-    # --- CONFIRM: team and process ----------------------------------------------
-    "languages": {"value": {"en": "Polish, Ukrainian, Macedonian and German; English as our working language",
-                            "pl": "polski, ukraiński, macedoński i niemiecki; na co dzień pracujemy po angielsku"},
-                  "source": "B01 §2 [Confirm]", "confirmed": False},
-    "shortlist_accepts_dates": {"value": {"en": "Every option on your shortlist accepts your dates.",
-                                          "pl": "Każda opcja z listy akceptuje Twoje daty."},
-                                "source": "inferred from B01 §4 Lena (five-month stays)", "confirmed": False},
-    "travel_time_per_option": {"value": {"en": "and give the travel time to campus with every option",
-                                         "pl": "i przy każdej opcji podajemy czas dojazdu na uczelnię"},
-                               "source": "inferred from B01 §4 Lena pain points", "confirmed": False},
-    "shortlist_days": {"value": "", "source": "inferred; B01 says only 'within days'", "confirmed": False},
-    "written_cost_summary": {"value": {"en": "You get a written cost summary before you decide.",
-                                       "pl": "Przed decyzją dostajesz pisemne podsumowanie kosztów."},
-                             "source": "B01 §4 Katrin closing criteria; process inferred", "confirmed": False},
-    "first_month_checkin": {"value": {"en": "In the first month we check in with you and your child.",
-                                      "pl": "W pierwszym miesiącu odzywamy się do Ciebie i do Twojego dziecka."},
-                            "source": "B01 §5 Katrin stage 4 opportunity", "confirmed": False},
-    "setup_list": {"value": {"en": "a one-page setup list for internet, utilities and registration",
-                             "pl": "jednostronicową listę: internet, media i zameldowanie"},
-                   "source": "B01 §5 Marco stage 4 opportunity", "confirmed": False},
-    "pilot_terms": {"value": {"en": "A one-semester pilot with a clear exit.",
-                              "pl": "Pilotaż na jeden semestr z jasną możliwością zakończenia."},
-                    "source": "B01 §5 Agnieszka stage 3 opportunity", "confirmed": False},
-    "intake_report": {"value": {"en": "After each intake: students helped, issues raised, how each was resolved.",
-                                "pl": "Po każdym naborze: ilu studentom pomogliśmy, jakie były problemy i jak je rozwiązaliśmy."},
-                      "source": "B01 §5 Agnieszka stage 4 opportunity", "confirmed": False},
-    "intake_summary_landlords": {"value": {"en": "After each intake you receive a summary of placements and their status.",
-                                           "pl": "Po każdym naborze otrzymuje Pan zestawienie umów i ich statusu."},
-                                 "source": "B01 §5 Piotr stage 5 opportunity", "confirmed": False},
-    "rules_checklist": {"value": {"en": "Before signing, we show every tenant your house rules.",
-                                  "pl": "Przed podpisaniem pokazujemy każdemu najemcy regulamin."},
-                        "source": "B01 §7 example + §5 Piotr stage 3 opportunity", "confirmed": False},
-    "foreigner_friendly_landlords": {"value": {"en": "We only shortlist landlords who accept foreign tenants.",
-                                               "pl": "Na listę trafiają tylko wynajmujący, którzy przyjmują najemców z zagranicy."},
-                                     "source": "inferred from B01 §4 Marco pain points", "confirmed": False},
-    "payer_differs": {"value": {"en": "Yes. You can pay for your child's search; the contract can still be in your child's name.",
-                                "pl": "Tak. Możesz zapłacić za wyszukiwanie dla dziecka, a umowa może być na jego nazwisko."},
-                      "source": "inferred from B01 §4 Katrin (she pays, the child lives there)", "confirmed": False},
-    "call_length": {"value": {"en": "20-minute", "pl": "20-minutową"}, "source": "inferred", "confirmed": False},
-    "fake_listing_patterns": {"value": {"en": "Team review of this list", "pl": "Zespół sprawdza tę listę"},
-                              "source": "general knowledge, needs team review", "confirmed": False},
-    "glossary_reviewed": {"value": {"en": "Team review of these definitions", "pl": "Zespół sprawdza te definicje"},
-                          "source": "general knowledge beyond B01 §3/§7, needs team review", "confirmed": False},
+                       "source": "B5 page sheet", "confirmed": True},
 }
 
 # FILL IN items the site can go live without.
-OPTIONAL_FILL = {"capacity_per_intake", "search_console_verification", "gtm_id", "ga4_id",
-                 "booking_url", "viewing_photo", "instagram", "linkedin"}
+OPTIONAL_FILL = {"og_image", "form_endpoint"}
 
 # =============================================================================
 # End of CONFIG. Below is the generator.
@@ -360,8 +255,7 @@ class Site:
         return self.base + self.path(pid, lang)
 
     def absolute(self, pid, lang=None):
-        site = self.cfg["site_url"].rstrip("/")
-        return (site + self.url(pid, lang)) if site else self.url(pid, lang)
+        return CANONICAL_ROOT + self.path(pid, lang)
 
     def asset(self, rel):
         return self.base + "assets/" + rel
@@ -453,45 +347,10 @@ def make_env(site):
     return env
 
 
-def wa_link(site, text):
-    num = re.sub(r"\D", "", site.raw("whatsapp"))
-    if not num:
-        return ""
-    return f"https://wa.me/{num}?text={quote(text)}"
-
-
-def org_jsonld(site, lang):
-    """Organisation data: filled fields only, never placeholders."""
-    c = site.content[lang]["common"]
-    org = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Doorstep",
-           "description": site.plain(c["org_description"]),
-           "areaServed": {"@type": "City", "name": "Warsaw" if lang == "en" else "Warszawa"},
-           "foundingDate": "2026"}
-    names = [site.raw(f"team_{i}_name") for i in range(1, 7)]
-    if any(names):
-        org["founder"] = [{"@type": "Person", "name": n} for n in names if n]
-    if site.cfg["site_url"]:
-        org["url"] = site.absolute("home", lang)
-    for key, prop in (("legal_name", "legalName"), ("email", "email"), ("phone", "telephone"),
-                      ("nip", "taxID")):
-        if site.raw(key):
-            org[prop] = site.raw(key)
-    if site.raw("registered_address"):
-        org["address"] = site.raw("registered_address")
-    same = [site.raw(k) for k in ("instagram", "linkedin") if site.raw(k)]
-    if same:
-        org["sameAs"] = same
-    return org
-
-
-def faq_jsonld(site, items):
-    qa = []
-    for item in items:
-        a = site.plain(item["a"])
-        if a:
-            qa.append({"@type": "Question", "name": site.plain(item["q"]),
-                       "acceptedAnswer": {"@type": "Answer", "text": a}})
-    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": qa} if qa else None
+def webpage_jsonld(site, pid, lang, name):
+    """What the page visibly is, and nothing about an organisation, prices or reviews."""
+    return {"@context": "https://schema.org", "@type": "WebPage", "name": name, "inLanguage": lang,
+            "url": site.absolute(pid, lang)}
 
 
 def crumbs_jsonld(site, pid, lang):
@@ -513,13 +372,7 @@ def render_pages(site, env, version, inline_hash_src):
             pc = c[pid] if pid in c else c["legal"][pid]
             title = site.plain(pc["meta"]["title"])
             desc = site.plain(pc["meta"]["description"])
-            jsonld = []
-            if pid in ("home", "about", "contact"):
-                jsonld.append(org_jsonld(site, lang))
-            if "faq" in pc:
-                f = faq_jsonld(site, pc["faq"]["items"])
-                if f:
-                    jsonld.append(f)
+            jsonld = [webpage_jsonld(site, pid, lang, pc["hero"]["title"] if "hero" in pc else pc["title"])]
             if pid.startswith("guide_"):
                 jsonld.append(crumbs_jsonld(site, pid, lang))
             ctx = dict(
@@ -530,11 +383,10 @@ def render_pages(site, env, version, inline_hash_src):
                 alternates=[dict(hreflang=l, href=site.absolute(pid, l)) for l in LANGS] +
                            [dict(hreflang="x-default", href=site.absolute(pid, PRIMARY_LANG))],
                 switch_url=site.url(pid, other[lang]),
-                noindex=not site.cfg["site_url"] or not page["indexable"],
+                noindex=not ALLOW_INDEXING or not page["indexable"],
                 jsonld=jsonld, version=version, use_gsap=USE_GSAP,
                 og_image=absolute_asset(site, site.raw("og_image")),
-                wa=lambda text: wa_link(site, text),
-                map_query=site.raw("registered_address") or "Warszawa",
+                map_query="Warszawa",
                 inline_js=inline_hash_src, persona=page["persona"],
             )
             out_html = env.get_template(page["template"]).render(**ctx)
@@ -558,7 +410,7 @@ def absolute_asset(site, value):
         return ""
     if value.startswith("http"):
         return value
-    return site.cfg["site_url"].rstrip("/") + site.base + value.lstrip("/")
+    return CANONICAL_ROOT + value.lstrip("/")
 
 
 def check_page(out_html, pid, lang, title, desc):
@@ -599,31 +451,25 @@ def asset_version():
     return h.hexdigest()[:8]
 
 
-def write_sitemap(site):
-    today = _dt.date.today().isoformat()
-    lines = ['<?xml version="1.0" encoding="UTF-8"?>']
-    if not site.cfg["site_url"]:
-        lines.append("<!-- FILL IN site_url in build.py: sitemap URLs must be absolute before going live -->")
-    lines.append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
-                 'xmlns:xhtml="http://www.w3.org/1999/xhtml">')
-    for pid, page in PAGE.items():
-        if not page["indexable"]:
-            continue
-        for lang in LANGS:
-            lines.append("  <url>")
-            lines.append(f"    <loc>{site.absolute(pid, lang)}</loc>")
-            for alt in LANGS:
-                lines.append(f'    <xhtml:link rel="alternate" hreflang="{alt}" href="{site.absolute(pid, alt)}"/>')
-            lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" '
-                         f'href="{site.absolute(pid, PRIMARY_LANG)}"/>')
-            lines.append(f"    <lastmod>{today}</lastmod>")
-            lines.append("  </url>")
-    lines.append("</urlset>")
-    (site.out / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    sm = (site.cfg["site_url"].rstrip("/") + site.base + "sitemap.xml") if site.cfg["site_url"] else \
-        site.base + "sitemap.xml"
-    rules = "Disallow: /\n" if not site.cfg["site_url"] else "Allow: /\n"
-    (site.out / "robots.txt").write_text(f"User-agent: *\n{rules}\nSitemap: {sm}\n")
+def sitemap_xml(site, approved):
+    """Offline candidate from an explicit allowlist. Refuses anything that is not a canonical, indexable page."""
+    paths = {site.path(pid, lang): PAGE[pid]["indexable"] for pid in PAGE for lang in LANGS}
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    if not approved:
+        lines.append("  <!-- No URL is approved. Do not submit or publish this file. -->")
+    for path, lastmod in approved.items():
+        if not paths.get(path):
+            sys.exit(f"SITEMAP_APPROVED: '{path}' is not a clean URL of an indexable page")
+        _dt.date.fromisoformat(lastmod)
+        lines += ["  <url>", f"    <loc>{CANONICAL_ROOT}{path}</loc>", f"    <lastmod>{lastmod}</lastmod>", "  </url>"]
+    return "\n".join(lines + ["</urlset>"]) + "\n"
+
+
+def write_robots(site):
+    # A project page cannot set rules for its host. Nothing is blocked, so crawlers can read the noindex.
+    (site.out / "robots.txt").write_text(
+        "# Applies only if this site moves to the root of its own host. Pages carry noindex.\n"
+        "User-agent: *\nAllow: /\n")
 
 
 def empty_fills(site):
@@ -668,21 +514,16 @@ def write_checklist(site, path):
         val = f"{val['en']} / {val['pl']}" if isinstance(val, dict) else (val or "_(empty: team to set)_")
         lines.append(f"| `{k}` | CONFIRM | {val.replace('|', '/')} | {v['source']} | "
                      f"{'yes' if v['confirmed'] else 'no'} | {where(k)} |")
-    lines += ["", "## Before going live", "",
-              "- [ ] Connect the form backend (`form_endpoint`) and test one real submission per form "
-              "(search brief, book a call, proposal request, partnership enquiry, contact).",
-              "- [ ] Replace placeholders with real viewing and team photos, with consent from anyone pictured.",
-              "- [ ] Have the privacy policy, terms and cookie policy written by someone qualified "
-              "(RODO/GDPR: controller, purposes, retention, processors including the form service, Google "
-              "and WhatsApp/Meta).",
+    lines += ["", "## Before a launch", "",
+              "The site is a fictional demonstration. These steps apply only if the team decides to launch.", "",
+              "- [ ] Confirm who operates the service, then add verified identity and contact details.",
+              "- [ ] Have the privacy notice and terms written and reviewed by someone qualified. The pages list what is missing.",
               "- [ ] Publish the GTM container (`gtm_id`) after testing it in Preview, and keep every advertising "
               "tag and Google signals off: the banner does not ask for advertising consent.",
-              "- [ ] Have the cookie information on the privacy pages reviewed; the open points are listed there.",
-              "- [ ] Complete business registration and OC insurance before the first paid case (B01 §2), "
-              "and put the numbers on the site (`nip`, `regon`, `krs_or_ceidg`, `oc_insurer`, `oc_policy`).",
-              "- [ ] Confirm fees as gross prices with 23% VAT (`fees_gross_vat`, `fee_*`).",
-              "- [ ] Set `site_url`, which removes `noindex`, then submit the sitemap in Search Console.",
-              "- [ ] Set `SHOW_PLACEHOLDER_HIGHLIGHTS = False` and run `python build.py --strict`.", ""]
+              "- [ ] Connect the forms (`form_endpoint`) only after the privacy notice is approved, and remove the demonstration notice.",
+              "- [ ] Approve each URL in `SITEMAP_APPROVED`, then set `ALLOW_INDEXING = True`.",
+              "- [ ] Ask whoever runs the host `cyzj799cmt-dev.github.io` to review its `/robots.txt` (404 today) and, after "
+              f"approval, to add `Sitemap: {CANONICAL_ROOT}sitemap.xml`.", ""]
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
@@ -727,8 +568,9 @@ def build(out=None, highlights=None, base_path=None, quiet=False, checklist=True
     copy_static(site)
     version = asset_version()
     built = render_pages(site, env, version, INLINE_JS)
-    write_sitemap(site)
+    write_robots(site)
     if checklist:
+        (ROOT / "sitemap-candidate.xml").write_text(sitemap_xml(site, SITEMAP_APPROVED), encoding="utf-8")
         write_checklist(site, ROOT / "CHECKLIST.md")
     if not quiet:
         print(f"Built {len(built) + 1} pages ({len(PAGE)} x {len(LANGS)} languages + 404) "
@@ -758,8 +600,8 @@ def main():
     if empty:
         print(f"FILL  {len(empty)} FILL IN items still empty ({len(required)} required to go live): "
               + ", ".join(empty))
-    if not site.cfg["site_url"]:
-        print("WARN   site_url is empty: every page is noindex and robots.txt disallows crawling.")
+    if not ALLOW_INDEXING:
+        print("INFO   ALLOW_INDEXING is False: every page is noindex and no sitemap is published.")
     if not site.cfg["gtm_id"]:
         print("WARN   gtm_id is empty: no analytics will load.")
     unconfirmed = [k for k, v in site.cfg.items() if isinstance(v, dict) and not v["confirmed"]]

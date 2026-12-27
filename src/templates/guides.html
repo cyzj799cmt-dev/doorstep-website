@@ -10,7 +10,8 @@
 </section>
 <section class="section section-plaster" aria-labelledby="list-h">
   <div class="wrap">
-    <h2 id="list-h" class="vh">{{ c.list_title }}</h2>
+    <h2 id="list-h">{{ c.answer.title }}</h2>
+    {{ ui.answer_body(c.answer) }}
     <div class="cards cards-3">
       {% for g in c['items'] %}
       <a class="card card-link" href="{{ url(g.page) }}" data-reveal>

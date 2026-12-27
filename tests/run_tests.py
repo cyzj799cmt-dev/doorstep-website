@@ -37,6 +37,7 @@ SHOTS = TESTS / "screenshots"
 AXE = TESTS / "vendor" / "axe.min.js"
 sys.path.insert(0, str(ROOT))
 import build  # noqa: E402
+import seo_checks  # noqa: E402
 
 RESULTS = []
 CONSENT_SET = ("localStorage.setItem('doorstep_consent', JSON.stringify("
@@ -212,14 +213,6 @@ def test_links(site_dir, base_url, base_path, label):
     record("links", f"{label}: hreflang en, pl and x-default on every page", not alt_bad, alt_bad[:10])
     record("links", f"{label}: <html lang> matches the page language", not lang_bad, lang_bad[:10])
     record("links", f"{label}: every root-relative URL starts with the base path {base_path}", not base_bad, base_bad[:10])
-
-    sm = (site_dir / "sitemap.xml").read_text()
-    locs = set(re.findall(r"<loc>(.*?)</loc>", sm))
-    expected = {site.absolute(pid, lang) for pid, p in build.PAGE.items() if p["indexable"] for lang in build.LANGS}
-    record("links", f"{label}: sitemap.xml lists exactly the indexable built pages ({len(expected)})",
-           locs == expected, sorted(locs ^ expected)[:10])
-    alts_in_sm = len(re.findall(r'hreflang="x-default"', sm))
-    record("links", f"{label}: sitemap has hreflang alternates for every URL", alts_in_sm == len(expected))
 
 
 # ----------------------------------------------------------------------------- content checks
@@ -406,7 +399,7 @@ def test_keyboard(browser, base):
     p.keyboard.press("Enter")
     p.wait_for_timeout(300)
     status = p.evaluate("document.querySelector('#brief .form-status').innerText")
-    record("keyboard", "valid keyboard submit without a backend shows the FILL IN notice", "FILL IN" in status, status)
+    record("keyboard", "valid keyboard submit without a backend says nothing was sent", "Nothing was sent" in status, status)
     allbad = bad + bad2 + bad3 + bad4
     record("keyboard", "focus is visible on every element reached by Tab", not allbad, allbad[:5])
     c.close()
@@ -544,8 +537,6 @@ def test_interactions(browser, base, wired):
            posted and "Test Person" in posted[0] and p.url.endswith("/thanks/?form=search"))
     record("interact", "generate_lead pushed with form_id, persona, lang and no personal data",
            lead and set(lead[0]) == {"event", "form_id", "persona", "lang"} and lead[0]["persona"] == "lena" and not leak, lead)
-    record("interact", "thanks page shows the message for the search brief",
-           p.is_visible("[data-thanks-for=search]") and not p.is_visible("[data-thanks-for=default]"))
     hp_ok = all(k in posted[0] for k in ("form_id", "utm_source", "referrer", "fill_ms", "website"))
     record("interact", "submission includes hidden fields (form_id, utm_*, referrer) and the honeypot", hp_ok)
     c.close()
@@ -739,7 +730,7 @@ def test_consent(browser, base, wired):
 
 def test_layout(browser, url_pages):
     over = []
-    for w in (320, 390, 768, 1024, 1440):
+    for w in (320, 390, 768, 1024, 1280, 1440):
         c = ctx(browser, w, 900)
         p = c.new_page()
         for pid, lang, url in url_pages:
@@ -748,7 +739,7 @@ def test_layout(browser, url_pages):
             if sw > w:
                 over.append(f"{pid}/{lang}@{w}: {sw}")
         c.close()
-    record("layout", "no horizontal overflow at 320, 390, 768, 1024 and 1440 px", not over, over[:10])
+    record("layout", "no horizontal overflow at 320, 390, 768, 1024, 1280 and 1440 px", not over, over[:10])
 
     c = ctx(browser, 390, 844)
     p = c.new_page()
@@ -838,6 +829,7 @@ def main():
     test_links(ROOT / "site", base, "/", "site/")
     test_links(tb / "bp" / "doorstep", bp + "/doorstep", "/doorstep/", "base path /doorstep/")
     test_content_hidden(tb / "hidden")
+    seo_checks.static(record, ROOT / "site", "/")
 
     def shots(browser):
         n = screenshots(browser, main_pages, SHOTS)
@@ -852,12 +844,13 @@ def main():
             browser.close()
 
     jobs = [(test_consent, base, wired), (test_axe, main_pages), (test_layout, main_pages), (test_keyboard, base),
-            (test_interactions, base, wired), (test_gsap, base)] + ([] if args.quick else [(shots,)])
+            (test_interactions, base, wired), (test_gsap, base),
+            (seo_checks.browser_checks, record, ctx, base, main_pages)] + ([] if args.quick else [(shots,)])
     print("Browser checks…")
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         for f in [pool.submit(job, *j) for j in jobs]:
             f.result()
-    RESULTS.sort(key=lambda r: ["content", "links", "a11y", "keyboard", "consent", "interact", "layout", "screens"].index(r["section"]))
+    RESULTS.sort(key=lambda r: ["seo", "content", "links", "a11y", "keyboard", "consent", "interact", "layout", "screens"].index(r["section"]))
     for s in servers:
         s.shutdown()
     fails = write_results(started)

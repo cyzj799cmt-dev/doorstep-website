@@ -9,11 +9,7 @@
       <h1 id="h1">{{ c.hero.title }}</h1>
       <p class="lead">{{ t(c.hero.lead) }}</p>
       <div class="cta-row">
-        {% if filled('booking_url') %}
-        <a class="btn btn-primary" href="{{ cfg('booking_url') }}" target="_blank" rel="noopener" data-booking data-cta="book_call" data-loc="hero"><span>{{ t(c.hero.cta) }}</span> <span class="vh">{{ common.new_tab }}</span></a>
-        {% else %}
-        <a class="btn btn-primary" href="#book-call" data-cta="book_call" data-loc="hero"><span>{{ t(c.hero.cta) }}</span></a>
-        {% endif %}
+        <a class="btn btn-primary" href="#book-call" data-cta="book_call" data-loc="hero">{{ c.hero.cta }}</a>
         {{ ui.email_button(c.hero.cta_email, 'hero') }}
       </div>
     </div>
@@ -21,23 +17,15 @@
   </div>
 </section>
 
-{# 2. Is this company real? K2, pain: is this service trustworthy #}
+{{ ui.answer(c.answer) }}
+
+{# 2. Is this company real? K2. Honest answer: no #}
 <section class="section section-plaster" aria-labelledby="real-h">
-  <div class="wrap two-col">
-    <div data-reveal>
-      <h2 id="real-h">{{ c.real.title }}</h2>
-      {{ ui.paras(c.real.text) }}
-      {{ ui.checkus(common.checkus['items']) }}
-      <p><a class="text-link" href="{{ url('about') }}#check-us">{{ c.real.link }} {{ ui.icon('arrow', 'arrow') }}</a></p>
-    </div>
-    <div class="team-strip" data-reveal>
-      {% for m in common.team %}
-      <figure class="team-mini">
-        {{ ui.photo(m.photo_caption, 'team_' ~ m.key ~ '_photo', 'square') }}
-        {% set nm = fill('team_' ~ m.key ~ '_name') %}{% if nm %}<figcaption><strong>{{ nm }}</strong></figcaption>{% endif %}
-      </figure>
-      {% endfor %}
-    </div>
+  <div class="wrap narrow" data-reveal>
+    <h2 id="real-h">{{ c.real.title }}</h2>
+    {{ ui.paras(c.real.text) }}
+    {{ ui.checkus(common.checkus['items']) }}
+    <p><a class="text-link" href="{{ url('about') }}#check-us">{{ c.real.link }} {{ ui.icon('arrow', 'arrow') }}</a></p>
   </div>
 </section>
 
@@ -98,15 +86,9 @@
 {# 7. Book a call: Katrin's primary contact (B01: phone or video call first, then email) #}
 <section class="section" id="book-call" aria-labelledby="call-h">
   <div class="wrap narrow">
-    <h2 id="call-h">{{ t(c.call.title) }}</h2>
+    <h2 id="call-h">{{ c.call.title }}</h2>
     {{ ui.para(c.call.text) }}
-    {% if filled('booking_url') %}
-    <p><a class="btn btn-primary" href="{{ cfg('booking_url') }}" target="_blank" rel="noopener" data-booking data-cta="book_call" data-loc="form"><span>{{ t(c.hero.cta) }}</span></a></p>
-    <p class="small">{{ c.call.new_tab_warning }}</p>
-    {% else %}
-    {% if highlights %}<p class="small">{{ fill('booking_url') }} {{ c.call.booking_fallback }}</p>{% endif %}
     {{ forms.book_call() }}
-    {% endif %}
   </div>
 </section>
 
@@ -114,6 +96,6 @@
 {{ ui.faq(c.faq) }}
 
 <section class="section section-plaster" aria-label="{{ c.contact.title }}">
-  <div class="wrap narrow">{{ ui.named_contact(c.contact, 'team_contact_parents') }}</div>
+  <div class="wrap narrow">{{ ui.named_contact(c.contact) }}</div>
 </section>
 {% endblock %}

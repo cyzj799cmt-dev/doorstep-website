@@ -36,9 +36,6 @@
 <meta name="twitter:card" content="{{ 'summary_large_image' if og_image else 'summary' }}">
 <meta name="twitter:title" content="{{ meta.title }}">
 <meta name="twitter:description" content="{{ meta.description }}">
-{% if filled('search_console_verification') %}
-<meta name="google-site-verification" content="{{ cfg('search_console_verification') }}">
-{% endif %}
 <script src="{{ asset('site.js') }}?v={{ version }}" defer></script>
 {% for block in jsonld %}
 <script type="application/ld+json">{{ block | tojson_ld }}</script>
@@ -46,9 +43,10 @@
 </head>
 <body data-page="{{ pid }}" data-lang="{{ lang }}" data-persona="{{ persona }}"{% if page.bar %} data-bar="{{ page.bar }}"{% endif %}
  data-gtm="{{ cfg('gtm_id') }}" data-ga4="{{ cfg('ga4_id') }}"{% if use_gsap %} data-gsap="{{ asset('vendor/gsap.min.js') }}"{% endif %}
- data-thanks="{{ url('thanks') }}" data-start="{{ url('start') }}"{% if highlights %} data-fill-label="{{ common.ph.fill }}"{% endif %}>
+ data-thanks="{{ url('thanks') }}" data-start="{{ url('start') }}">
 <a class="skip" href="#main">{{ common.skip }}</a>
 {% include "partials/header.html" %}
+<aside class="demo-note" aria-label="{{ common.demo_notice_label }}"><p class="wrap">{{ common.demo_notice }}</p></aside>
 <main id="main" tabindex="-1">
 {% block main %}{% endblock %}
 </main>

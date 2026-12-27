@@ -1,4 +1,3 @@
+# Applies only if this site moves to the root of its own host. Pages carry noindex.
 User-agent: *
-Disallow: /
-
-Sitemap: /sitemap.xml
+Allow: /

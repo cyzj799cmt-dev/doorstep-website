@@ -1,25 +1,26 @@
 {% extends "base.html" %}
 {% block main %}
-{# Page shell only. Legal text must be written by someone qualified: [[fill:privacy_policy_body]] / [[fill:terms_body]] #}
+{# Interim notice only. Empty sections show their status; the legal text must be written by someone qualified. #}
 <section class="hero hero-plain" aria-labelledby="h1">
   <div class="wrap narrow">
     <h1 id="h1">{{ c.title }}</h1>
     <p class="lead">{{ t(c.lead) }}</p>
   </div>
 </section>
+{{ ui.answer(c.answer) }}
 <div class="section legal">
   <div class="wrap narrow">
     {% for s in c.sections %}
     <section aria-labelledby="legal-{{ loop.index }}">
-      <h2 id="legal-{{ loop.index }}">{{ s }}</h2>
-      {{ ui.para('[[fill:' ~ c.body_key ~ ']]') }}
+      <h2 id="legal-{{ loop.index }}">{{ s.title }}</h2>
+      <p>{{ s.text or c.status }}</p>
     </section>
     {% endfor %}
     {% if c.cookies %}{% set k = c.cookies %}
-    <section id="cookies" aria-labelledby="cookies-h">
-      <h2 id="cookies-h">{{ k.title }}</h2>
+    <section id="cookies" aria-labelledby="legal-7">
+      <h2 id="legal-7">{{ k.title }}</h2>
       {{ ui.paras(k.text) }}
-      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="cookies-h">
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="legal-7">
         <table class="price-table">
           <caption class="vh">{{ k.title }}</caption>
           <thead><tr>{% for h in k.head %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead>

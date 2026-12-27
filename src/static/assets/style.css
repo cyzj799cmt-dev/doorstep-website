@@ -438,3 +438,16 @@ body[data-bar]{--bar-h:74px;padding-bottom:var(--bar-h)}
 }
 @media print{.site-header,.action-bar,.consent,.site-footer nav{display:none}body{padding:0;background:#fff}}
 @media (max-width:1023.98px){html.menu-open{overflow:hidden}}
+
+/* ---------- Demonstration notice, page answers, support terms ---------- */
+.demo-note{background:var(--plaster);border-bottom:1px solid var(--line)}
+.demo-note p{margin-top:0;margin-bottom:0;padding-top:var(--s2);padding-bottom:var(--s2);font-size:.9375rem;font-weight:500}
+.demo-note-form{margin:0 0 var(--s5);padding:var(--s3) var(--s4);border:1px solid var(--ink);border-radius:var(--radius);background:var(--card);font-weight:500}
+.answer-links{display:flex;flex-wrap:wrap;gap:0 var(--s5);margin-bottom:0}
+.answer-links .linklike{min-height:44px;font-weight:600;color:var(--door)}
+.answer-inline{margin:var(--s6) 0}
+.support{margin:var(--s5) 0;padding:var(--s4) var(--s5);border-left:3px solid var(--door);background:var(--card)}
+.support p{margin:0}
+.guide-body section h3,.guide-body section+section{margin-top:var(--s5)}
+.checkus .no{color:var(--ink-2)}
+@media (max-width:359px){.consent-actions .btn{padding-left:var(--s3);padding-right:var(--s3)}}

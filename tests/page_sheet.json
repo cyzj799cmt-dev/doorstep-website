@@ -1,0 +1,610 @@
+[
+ {
+  "path": "students/",
+  "title": "Student accommodation in Warsaw | Doorstep",
+  "description": "Compare three to five rooms or flats checked in person or by live video. Student Search costs 690 PLN only if you sign a lease.",
+  "h1": "Student accommodation in Warsaw for one semester",
+  "h2": "Can I rent for five months?",
+  "h3": "Who confirms my dates?",
+  "answer": "We ask the landlord to confirm both dates in writing. A five-month stay depends on the individual offer.",
+  "links": [
+   [
+    "Send my dates",
+    "#brief"
+   ],
+   [
+    "Check a listing",
+    "guides/fake-listings/"
+   ]
+  ]
+ },
+ {
+  "path": "pl/studenci/",
+  "title": "Pokój dla studenta w Warszawie | Doorstep",
+  "description": "Porównaj od trzech do pięciu ofert sprawdzonych osobiście lub podczas rozmowy wideo na żywo. Zapłacisz 690 PLN dopiero przy podpisaniu umowy.",
+  "h1": "Pokój dla studenta w Warszawie na semestr",
+  "h2": "Czy mogę wynająć pokój na pięć miesięcy?",
+  "h3": "Kto potwierdzi terminy?",
+  "answer": "Poprosimy wynajmującego o pisemne potwierdzenie obu dat. Dostępność zależy od oferty.",
+  "links": [
+   [
+    "Podaj terminy",
+    "#brief"
+   ],
+   [
+    "Sprawdź ogłoszenie",
+    "pl/poradniki/falszywe-ogloszenia/"
+   ]
+  ]
+ },
+ {
+  "path": "",
+  "title": "Housing search in Warsaw | Doorstep",
+  "description": "Moving to Warsaw? Compare a checked shortlist for students or professionals and see who pays, what we check and when the fee is due.",
+  "h1": "Housing search in Warsaw from abroad",
+  "h2": "Which search fits your move?",
+  "h3": "Who pays for the search?",
+  "answer": "Students or their parents pay 690 PLN. Professionals pay 1,290 PLN. The fee is due only when a lease is signed.",
+  "links": [
+   [
+    "Compare student options",
+    "students/"
+   ],
+   [
+    "Moving for work",
+    "professionals/"
+   ]
+  ]
+ },
+ {
+  "path": "pl/",
+  "title": "Szukanie mieszkania w Warszawie | Doorstep",
+  "description": "Przeprowadzasz się do Warszawy? Sprawdź, co weryfikujemy, ile kosztuje pomoc i kiedy płacisz za wyszukanie pokoju lub mieszkania.",
+  "h1": "Szukanie mieszkania w Warszawie na odległość",
+  "h2": "Którą usługę wybrać?",
+  "h3": "Kto płaci za usługę?",
+  "answer": "Student lub rodzic płaci 690 PLN, a osoba przeprowadzająca się do pracy 1 290 PLN. Opłatę pobieramy dopiero przy podpisaniu umowy najmu.",
+  "links": [
+   [
+    "Dla studentów",
+    "pl/studenci/"
+   ],
+   [
+    "Do pracy",
+    "pl/praca/"
+   ]
+  ]
+ },
+ {
+  "path": "how-it-works/",
+  "title": "Doorstep fees | Doorstep",
+  "description": "See what Student Search and Professional Search include, when you pay and what happens if a serious problem arises after move-in.",
+  "h1": "Doorstep fees and how the search works",
+  "h2": "When do I pay?",
+  "h3": "What stays separate?",
+  "answer": "You pay 690 PLN for Student Search or 1,290 PLN for Professional Search when you sign. Rent and the deposit are separate. We take no landlord commission.",
+  "links": [
+   [
+    "See student checks",
+    "students/"
+   ],
+   [
+    "Review terms",
+    "terms/"
+   ]
+  ]
+ },
+ {
+  "path": "pl/jak-to-dziala/",
+  "title": "Opłaty Doorstep | Doorstep",
+  "description": "Sprawdź zakres obu usług, termin płatności i dostępne rozwiązania w razie poważnego problemu po wprowadzeniu się.",
+  "h1": "Opłaty Doorstep i przebieg poszukiwań",
+  "h2": "Kiedy płacę?",
+  "h3": "Co płacę osobno?",
+  "answer": "Przy podpisaniu umowy najmu płacisz 690 PLN za Student Search lub 1 290 PLN za Professional Search. Czynsz i kaucja są osobne. Nie pobieramy prowizji od wynajmujących.",
+  "links": [
+   [
+    "Sprawdź ofertę",
+    "pl/studenci/"
+   ],
+   [
+    "Regulamin",
+    "pl/regulamin/"
+   ]
+  ]
+ },
+ {
+  "path": "universities/",
+  "title": "University housing referrals in Warsaw | Doorstep",
+  "description": "Explore a free referral route for incoming students. The university pays no annual fee. Students see the fee before deciding.",
+  "h1": "University housing referrals in Warsaw",
+  "h2": "What can an international office share?",
+  "h3": "Does a referral change the fee?",
+  "answer": "Universities can share this guide free of charge. Student Search still costs 690 PLN at lease signing, whether a student or parent pays.",
+  "links": [
+   [
+    "Read the student offer",
+    "students/"
+   ],
+   [
+    "Check fees",
+    "how-it-works/#price"
+   ]
+  ]
+ },
+ {
+  "path": "pl/uczelnie/",
+  "title": "Współpraca z uczelniami w Warszawie | Doorstep",
+  "description": "Mogą Państwo bezpłatnie przekazać studentom informacje o usłudze. Uczelnia nie ponosi rocznej opłaty.",
+  "h1": "Współpraca z uczelniami w Warszawie",
+  "h2": "Co mogą Państwo przekazać studentom?",
+  "h3": "Czy polecenie zmienia cenę?",
+  "answer": "Uczelnia nie płaci za współpracę. Student lub rodzic płaci 690 PLN za Student Search dopiero przy podpisaniu umowy najmu.",
+  "links": [
+   [
+    "Oferta dla studentów",
+    "pl/studenci/"
+   ],
+   [
+    "Opłaty",
+    "pl/jak-to-dziala/#price"
+   ]
+  ]
+ },
+ {
+  "path": "landlords/",
+  "title": "Warsaw landlord partnership | Doorstep",
+  "description": "Share available dates, rent, charges and house rules for a Warsaw property. Doorstep charges landlords and residences no commission.",
+  "h1": "Warsaw landlord partnership without commission",
+  "h2": "What should a landlord provide?",
+  "h3": "Which costs do we show separately?",
+  "answer": "Please list rent, building charges, utilities and the deposit separately. Landlords and residences pay us nothing for a signed lease.",
+  "links": [
+   [
+    "Review our process",
+    "how-it-works/"
+   ],
+   [
+    "See the project",
+    "about/"
+   ]
+  ]
+ },
+ {
+  "path": "pl/wynajmujacy/",
+  "title": "Współpraca z wynajmującymi w Warszawie | Doorstep",
+  "description": "Prosimy o podanie terminów, kosztów i zasad najmu. Nie pobieramy prowizji od wynajmujących ani akademików.",
+  "h1": "Współpraca z wynajmującymi w Warszawie",
+  "h2": "Jakie dane mogą Państwo przygotować?",
+  "h3": "Które koszty podać osobno?",
+  "answer": "Prosimy, aby podali Państwo osobno czynsz, opłaty administracyjne, media i kaucję. Nie płacą Państwo za podpisanie umowy przez najemcę.",
+  "links": [
+   [
+    "Zasady współpracy",
+    "pl/jak-to-dziala/"
+   ],
+   [
+    "O projekcie",
+    "pl/o-nas/"
+   ]
+  ]
+ },
+ {
+  "path": "parents/",
+  "title": "Warsaw student housing for parents | Doorstep",
+  "description": "Helping your child rent from abroad? See the checked options together, review the 690 PLN fee and understand the first 14 days.",
+  "h1": "Warsaw student housing for parents",
+  "h2": "What can we review together?",
+  "h3": "Who chooses the remedy?",
+  "answer": "You and your child can compare the same homes. If a serious issue arises within 14 days of move-in, the payer chooses a full service-fee refund or a free new search.",
+  "links": [
+   [
+    "Read the limits",
+    "how-it-works/"
+   ],
+   [
+    "See the student page",
+    "students/"
+   ]
+  ]
+ },
+ {
+  "path": "pl/rodzice/",
+  "title": "Mieszkanie dla dziecka w Warszawie | Doorstep",
+  "description": "Porównaj oferty razem z dzieckiem. Sprawdź opłatę 690 PLN i zakres pomocy przez pierwsze 14 dni od wprowadzenia się.",
+  "h1": "Mieszkanie dla dziecka w Warszawie",
+  "h2": "Co możemy sprawdzić razem?",
+  "h3": "Kto wybiera rozwiązanie?",
+  "answer": "Oferty oglądacie razem. Jeśli w ciągu 14 dni od wprowadzenia się wystąpi poważny problem, osoba płacąca wybiera pełny zwrot opłaty za usługę albo ponowne poszukiwanie bez opłat.",
+  "links": [
+   [
+    "Zasady",
+    "pl/jak-to-dziala/"
+   ],
+   [
+    "Dla studentów",
+    "pl/studenci/"
+   ]
+  ]
+ },
+ {
+  "path": "professionals/",
+  "title": "Warsaw relocation housing | Doorstep",
+  "description": "Starting work in Warsaw? Check dates, furnishings and commuting options before choosing. Professional Search costs 1,290 PLN at signing.",
+  "h1": "Warsaw relocation housing for your first months at work",
+  "h2": "Can I move in before work starts?",
+  "h3": "What will the landlord confirm?",
+  "answer": "We ask for written dates and a furniture list. Compare the handover date with your first day at work before you sign.",
+  "links": [
+   [
+    "Review the brief",
+    "#brief"
+   ],
+   [
+    "See the fee",
+    "how-it-works/#price"
+   ]
+  ]
+ },
+ {
+  "path": "pl/praca/",
+  "title": "Mieszkanie w Warszawie na czas pracy | Doorstep",
+  "description": "Zaczynasz pracę w Warszawie? Porównaj terminy, wyposażenie i dojazd. Za Professional Search zapłacisz 1 290 PLN przy podpisaniu umowy.",
+  "h1": "Mieszkanie w Warszawie na czas pracy",
+  "h2": "Czy zdążę przed pierwszym dniem pracy?",
+  "h3": "Co potwierdzi wynajmujący?",
+  "answer": "Poprosimy o pisemne potwierdzenie terminów i listę wyposażenia. Porównaj datę przekazania kluczy z datą rozpoczęcia pracy.",
+  "links": [
+   [
+    "Zobacz formularz",
+    "#brief"
+   ],
+   [
+    "Opłaty",
+    "pl/jak-to-dziala/#price"
+   ]
+  ]
+ },
+ {
+  "path": "guides/",
+  "title": "Renting in Warsaw from abroad | Doorstep",
+  "description": "Check a listing, understand Polish rental terms and prepare for handover with three short Warsaw guides.",
+  "h1": "Renting in Warsaw from abroad",
+  "h2": "Where should I start?",
+  "h3": "Have you already found a room?",
+  "answer": "Start with the listing check. Then compare monthly costs and save the handover checklist for your first week.",
+  "links": [
+   [
+    "Check a listing",
+    "guides/fake-listings/"
+   ],
+   [
+    "Compare costs",
+    "guides/rental-words/"
+   ]
+  ]
+ },
+ {
+  "path": "pl/poradniki/",
+  "title": "Wynajem w Warszawie z zagranicy | Doorstep",
+  "description": "Sprawdź ogłoszenie, poznaj pojęcia z umowy najmu i przygotuj się do odbioru kluczy w Warszawie.",
+  "h1": "Wynajem w Warszawie z zagranicy",
+  "h2": "Od czego zacząć?",
+  "h3": "Masz już ofertę?",
+  "answer": "Najpierw sprawdź ogłoszenie. Następnie porównaj koszty i zachowaj listę rzeczy do sprawdzenia przy odbiorze kluczy.",
+  "links": [
+   [
+    "Sprawdź ofertę",
+    "pl/poradniki/falszywe-ogloszenia/"
+   ],
+   [
+    "Słownik",
+    "pl/poradniki/slowniczek-najmu/"
+   ]
+  ]
+ },
+ {
+  "path": "guides/fake-listings/",
+  "title": "Student housing scams in Warsaw | Doorstep",
+  "description": "Asked for a deposit before a viewing? Compare the address, live walkthrough and written terms before deciding what to do next.",
+  "h1": "Student housing scams in Warsaw and how to check a listing",
+  "h2": "What if the photos look genuine?",
+  "h3": "Can you check the same room live?",
+  "answer": "Ask for a live walkthrough and compare the room with the advert. Confirm who can rent it out. Pause if the details conflict.",
+  "links": [
+   [
+    "See our checks",
+    "students/"
+   ],
+   [
+    "Read the glossary",
+    "guides/rental-words/"
+   ]
+  ]
+ },
+ {
+  "path": "pl/poradniki/falszywe-ogloszenia/",
+  "title": "Fałszywe ogłoszenia najmu w Warszawie | Doorstep",
+  "description": "Ktoś prosi o kaucję przed oglądaniem? Porównaj adres, obraz na żywo i warunki najmu przed podjęciem decyzji.",
+  "h1": "Fałszywe ogłoszenia najmu w Warszawie",
+  "h2": "Czy zdjęcia wystarczą?",
+  "h3": "Jak sprawdzić pokój na żywo?",
+  "answer": "Poproś o pokazanie pokoju na żywo i porównaj go z ogłoszeniem. Sprawdź, kto może go wynająć. Jeśli coś się nie zgadza, wstrzymaj się.",
+  "links": [
+   [
+    "Jak sprawdzamy",
+    "pl/studenci/"
+   ],
+   [
+    "Słownik",
+    "pl/poradniki/slowniczek-najmu/"
+   ]
+  ]
+ },
+ {
+  "path": "guides/rental-words/",
+  "title": "Polish rental terms | Doorstep",
+  "description": "Read a Warsaw rental offer in plain English. See how rent, administration charges, utilities and the deposit affect your budget.",
+  "h1": "Polish rental terms in plain English",
+  "h2": "Which costs repeat each month?",
+  "h3": "What does kaucja mean?",
+  "answer": "Kaucja means deposit. List it separately. Ask whether the quoted rent already includes building charges and utilities before adding them.",
+  "links": [
+   [
+    "Compare the fee",
+    "how-it-works/#price"
+   ],
+   [
+    "Prepare for handover",
+    "guides/first-week/"
+   ]
+  ]
+ },
+ {
+  "path": "pl/poradniki/slowniczek-najmu/",
+  "title": "Słowniczek najmu | Doorstep",
+  "description": "Sprawdź znaczenie słów z umowy i rozdziel czynsz, opłaty administracyjne, media i kaucję.",
+  "h1": "Słowniczek najmu mieszkania",
+  "h2": "Co płacę co miesiąc?",
+  "h3": "Jak uwzględnić kaucję?",
+  "answer": "Zapisz kaucję osobno. Przed dodaniem opłat administracyjnych i mediów zapytaj, czy podana cena już je obejmuje.",
+  "links": [
+   [
+    "Opłata za usługę",
+    "pl/jak-to-dziala/#price"
+   ],
+   [
+    "Odbiór kluczy",
+    "pl/poradniki/pierwszy-tydzien/"
+   ]
+  ]
+ },
+ {
+  "path": "guides/first-week/",
+  "title": "Warsaw move-in checklist | Doorstep",
+  "description": "Use this first-week checklist to record keys, meter readings, existing damage and any difference from the agreed description.",
+  "h1": "Warsaw move-in checklist for your first week",
+  "h2": "What should I record at handover?",
+  "h3": "Which details need a date?",
+  "answer": "Write down the date, number of keys and meter readings. Photograph any differences and keep the notes with your signed agreement.",
+  "links": [
+   [
+    "Review support",
+    "how-it-works/"
+   ],
+   [
+    "More guides",
+    "guides/"
+   ]
+  ]
+ },
+ {
+  "path": "pl/poradniki/pierwszy-tydzien/",
+  "title": "Odbiór mieszkania w Warszawie | Doorstep",
+  "description": "Przy odbiorze kluczy zapisz stany liczników i udokumentuj różnice między opisem a stanem mieszkania.",
+  "h1": "Odbiór mieszkania w Warszawie krok po kroku",
+  "h2": "Co zapisać przy odbiorze?",
+  "h3": "Które informacje opatrzyć datą?",
+  "answer": "Zapisz datę, liczbę kluczy i stany liczników. Zrób zdjęcia różnic i zachowaj notatki razem z umową.",
+  "links": [
+   [
+    "Pomoc",
+    "pl/jak-to-dziala/"
+   ],
+   [
+    "Poradniki",
+    "pl/poradniki/"
+   ]
+  ]
+ },
+ {
+  "path": "about/",
+  "title": "About Doorstep Warsaw | Doorstep",
+  "description": "Meet the idea behind a fictional Warsaw housing search project by six Lazarski University students and learn why we focus on checks.",
+  "h1": "About Doorstep Warsaw",
+  "h2": "Why did we design this service?",
+  "h3": "What happened before term?",
+  "answer": "One founder lost a confirmed flat shortly before term. We designed a way to compare homes from abroad. This is a student project, independent of the university.",
+  "links": [
+   [
+    "Explore the process",
+    "how-it-works/"
+   ],
+   [
+    "Contact status",
+    "contact/"
+   ]
+  ]
+ },
+ {
+  "path": "pl/o-nas/",
+  "title": "Projekt Doorstep Warszawa | Doorstep",
+  "description": "Poznaj fikcyjny projekt sześciorga studentów Uczelni Łazarskiego i powód, dla którego skupiamy się na sprawdzaniu mieszkań.",
+  "h1": "Projekt Doorstep Warszawa",
+  "h2": "Skąd pomysł na usługę?",
+  "h3": "Co stało się przed semestrem?",
+  "answer": "Tuż przed semestrem odwołano jednemu z nas potwierdzony najem. Dlatego opracowaliśmy sposób porównywania ofert z zagranicy. To niezależny projekt studencki.",
+  "links": [
+   [
+    "Jak to działa",
+    "pl/jak-to-dziala/"
+   ],
+   [
+    "Kontakt",
+    "pl/kontakt/"
+   ]
+  ]
+ },
+ {
+  "path": "contact/",
+  "title": "Contact Doorstep Warsaw | Doorstep",
+  "description": "Check the current contact status of this university demonstration before sharing any personal details.",
+  "h1": "Contact Doorstep Warsaw",
+  "h2": "Can I send a message?",
+  "h3": "Is WhatsApp available?",
+  "answer": "This is a demonstration. We have no verified WhatsApp number or inbox to share. Please do not enter personal details.",
+  "links": [
+   [
+    "See the project",
+    "about/"
+   ],
+   [
+    "Privacy",
+    "privacy/"
+   ]
+  ]
+ },
+ {
+  "path": "pl/kontakt/",
+  "title": "Kontakt z Doorstep | Doorstep",
+  "description": "Sprawdź dostępność kontaktu w projekcie studenckim, zanim podasz dane osobowe.",
+  "h1": "Kontakt z Doorstep",
+  "h2": "Czy mogę wysłać wiadomość?",
+  "h3": "Czy działa WhatsApp?",
+  "answer": "To wersja demonstracyjna. Nie mamy potwierdzonego numeru WhatsApp ani adresu e-mail do udostępnienia. Prosimy nie podawać danych osobowych.",
+  "links": [
+   [
+    "O projekcie",
+    "pl/o-nas/"
+   ],
+   [
+    "Prywatność",
+    "pl/prywatnosc/"
+   ]
+  ]
+ },
+ {
+  "path": "start/",
+  "title": "Doorstep search brief | Doorstep",
+  "description": "Preview the dates, budget and location requested for a Warsaw housing search. This demo cannot send an enquiry.",
+  "h1": "Doorstep search brief",
+  "h2": "What would I need?",
+  "h3": "Can I send this form?",
+  "answer": "Prepare your dates, monthly budget and campus or workplace. This preview does not send anything. Please leave personal fields blank.",
+  "links": [
+   [
+    "Student details",
+    "students/"
+   ],
+   [
+    "Work moves",
+    "professionals/"
+   ]
+  ]
+ },
+ {
+  "path": "pl/start/",
+  "title": "Formularz Doorstep | Doorstep",
+  "description": "Zobacz, jakie terminy, budżet i lokalizacja byłyby potrzebne. Formularz demonstracyjny nie wysyła zapytania.",
+  "h1": "Formularz Doorstep",
+  "h2": "Co przygotować?",
+  "h3": "Czy mogę wysłać formularz?",
+  "answer": "Przygotuj terminy, miesięczny budżet i lokalizację uczelni lub pracy. To podgląd bez wysyłki. Zostaw pola danych osobowych puste.",
+  "links": [
+   [
+    "Studia",
+    "pl/studenci/"
+   ],
+   [
+    "Praca",
+    "pl/praca/"
+   ]
+  ]
+ },
+ {
+  "path": "privacy/",
+  "title": "Doorstep privacy notice | Doorstep",
+  "description": "Read the status of the draft privacy information for this student project and find the cookie controls.",
+  "h1": "Doorstep privacy notice",
+  "h2": "Is this notice complete?",
+  "h3": "Where are cookie controls?",
+  "answer": "The privacy notice is still under review. Please leave personal fields blank. You can reopen cookie settings in the footer.",
+  "links": [
+   [
+    "Cookie settings",
+    "existing control"
+   ],
+   [
+    "About",
+    "about/"
+   ]
+  ]
+ },
+ {
+  "path": "pl/prywatnosc/",
+  "title": "Prywatność w Doorstep | Doorstep",
+  "description": "Sprawdź stan prac nad informacją o prywatności i znajdź ustawienia plików cookie w projekcie studenckim.",
+  "h1": "Prywatność w Doorstep",
+  "h2": "Czy informacja jest kompletna?",
+  "h3": "Gdzie znajdę ustawienia?",
+  "answer": "Informacja o prywatności jest w trakcie weryfikacji. Nie wpisuj danych osobowych. Ustawienia plików cookie znajdziesz w stopce.",
+  "links": [
+   [
+    "Ustawienia",
+    "existing control"
+   ],
+   [
+    "O nas",
+    "pl/o-nas/"
+   ]
+  ]
+ },
+ {
+  "path": "terms/",
+  "title": "Doorstep service terms | Doorstep",
+  "description": "Review the proposed search fees and exclusions for this fictional project. The demonstration does not accept bookings.",
+  "h1": "Doorstep service terms",
+  "h2": "Does this demo accept bookings?",
+  "h3": "What does the fee exclude?",
+  "answer": "This project does not take bookings. In the model, the search fee excludes rent, deposits, legal advice and moving costs.",
+  "links": [
+   [
+    "Review fees",
+    "how-it-works/#price"
+   ],
+   [
+    "Privacy",
+    "privacy/"
+   ]
+  ]
+ },
+ {
+  "path": "pl/regulamin/",
+  "title": "Regulamin Doorstep | Doorstep",
+  "description": "Poznaj założenia dotyczące opłat i wyłączeń w fikcyjnym projekcie. Wersja demonstracyjna nie przyjmuje rezerwacji.",
+  "h1": "Regulamin Doorstep",
+  "h2": "Czy mogę dokonać rezerwacji?",
+  "h3": "Czego nie obejmuje opłata?",
+  "answer": "Projekt nie przyjmuje rezerwacji. W modelu opłata za usługę nie obejmuje czynszu, kaucji, porad prawnych ani przeprowadzki.",
+  "links": [
+   [
+    "Opłaty",
+    "pl/jak-to-dziala/#price"
+   ],
+   [
+    "Prywatność",
+    "pl/prywatnosc/"
+   ]
+  ]
+ }
+]

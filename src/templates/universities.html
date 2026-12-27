@@ -9,13 +9,15 @@
       <h1 id="h1">{{ c.hero.title }}</h1>
       <p class="lead">{{ t(c.hero.lead) }}</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#proposal" data-cta="proposal" data-loc="hero">{{ common.cta.proposal }}</a>
+        <a class="btn btn-primary" href="#proposal" data-cta="proposal" data-loc="hero">{{ c.hero.cta }}</a>
         <a class="btn btn-secondary" href="#due-diligence" data-cta="due_diligence" data-loc="hero">{{ c.hero.cta_dd }}</a>
       </div>
     </div>
     <div class="hero-side">{{ ui.record(c.hero.record, common.record_title) }}</div>
   </div>
 </section>
+
+{{ ui.answer(c.answer) }}
 
 {# 2. The problem you know: A1; sourced numbers (EurobuildCEE citing JLL) #}
 <section class="section section-plaster" aria-labelledby="problem-h">
@@ -74,8 +76,6 @@
   <div class="wrap narrow">
     <h2 id="contents-h">{{ c.contents.title }}</h2>
     {{ ui.bullets(c.contents['items']) }}
-    {% if filled('proposal_pdf') %}<p><a class="text-link" href="{{ cfg('proposal_pdf') }}">{{ c.contents.pdf }} {{ ui.icon('arrow', 'arrow') }}</a></p>
-    {% elif highlights %}<p>{{ c.contents.pdf }}: {{ fill('proposal_pdf') }}</p>{% endif %}
   </div>
 </section>
 
@@ -93,7 +93,7 @@
   <div class="wrap narrow">
     <h2 id="season-h">{{ c.season.title }}</h2>
     <p>{{ c.season.text }}</p>
-    {{ ui.named_contact(c.contact, 'team_contact_partners') }}
+    {{ ui.named_contact(c.contact) }}
   </div>
 </section>
 {% endblock %}

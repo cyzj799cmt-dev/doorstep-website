@@ -1,13 +1,27 @@
 {% extends "guide_base.html" %}
-{% block guide %}
-{# L3, K3; "explain the Polish word once" (B01 §7) #}
+{% macro words(list) %}
 <dl class="glossary">
-  {% for w in c.words %}
+  {% for w in list %}
   <div id="{{ w.id }}" data-reveal>
-    <dt><span lang="pl">{{ w.term }}</span>{% if w.say %} <span class="say">{{ w.say }}</span>{% endif %}</dt>
+    <dt><span lang="pl">{{ w.term }}</span></dt>
     <dd>{{ t(w.text) }}</dd>
   </div>
   {% endfor %}
 </dl>
+{% endmacro %}
+{% block guide %}
+{# L3, K3; "explain the Polish word once" (B01 §7). Grouped by payment timing, so nothing is counted twice #}
+<section aria-labelledby="answer-h">
+  <h2 id="answer-h">{{ c.answer.title }}</h2>
+  {{ ui.answer_body(c.answer) }}
+  <h3>{{ c.monthly_title }}</h3>
+  {{ words(c.monthly) }}
+  <h3>{{ c.once_title }}</h3>
+  {{ words(c.once) }}
+</section>
+<section aria-labelledby="papers-h">
+  <h2 id="papers-h">{{ c.papers_title }}</h2>
+  {{ words(c.papers) }}
+</section>
 {{ ui.source(c.source) }}
 {% endblock %}

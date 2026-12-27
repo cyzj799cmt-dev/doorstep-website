@@ -15,14 +15,14 @@
         {% for chip in c.hero.chips %}<li>{{ t(chip) }}</li>{% endfor %}
       </ul>
     </div>
-    <div class="hero-side">{{ ui.checked_card('person', eager=True) }}</div>
+    <div class="hero-side">{{ ui.checked_card('person') }}</div>
   </div>
 </section>
 
 {# 2. Door cards: router by intent, in the visitor's words (B02 §2.4) #}
 <section class="section section-plaster" aria-labelledby="doors-h">
   <div class="wrap">
-    <h2 id="doors-h">{{ c.doors.title }}</h2>
+    <h2 id="doors-h">{{ c.answer.title }}</h2>
     <div class="doors-people" data-reveal>
       {% for d in c.doors.people %}{{ ui.door(d, loop.index, 'big') }}{% endfor %}
     </div>
@@ -30,6 +30,7 @@
       <p class="mono-label doors-partners-label">{{ c.doors.partners_label }}</p>
       {% for d in c.doors.partners %}{{ ui.door(d, loop.index + 3, 'small') }}{% endfor %}
     </div>
+    <div class="answer-inline">{{ ui.answer_body(c.answer) }}</div>
   </div>
 </section>
 

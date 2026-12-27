@@ -70,6 +70,7 @@
 {% macro form(form_id, submit, persona='', anchor='') %}
 {% set fid = 'f-' ~ form_id %}
 <form class="form" id="{{ anchor or fid }}" method="post" action="{{ cfg('form_endpoint') or url('contact') ~ '#no-backend' }}" data-form="{{ form_id }}" data-endpoint="{{ cfg('form_endpoint') }}" data-persona="{{ persona }}">
+  <p class="demo-note-form">{{ common.demo_notice }}</p>
   <div class="error-summary" tabindex="-1" hidden aria-labelledby="{{ fid }}-err-h">
     <h2 id="{{ fid }}-err-h" class="h3">{{ icon_alert() }}{{ F.error_title }}</h2>
     <ul></ul>
@@ -89,9 +90,8 @@
   </div>
   {{ caller(fid) }}
   <p class="form-status" role="status" aria-live="polite" data-no-backend="{{ F.no_backend }}" data-sending="{{ F.sending }}" data-failed="{{ F.failed }}"></p>
-  <button type="submit" class="btn btn-primary btn-submit">{{ submit }}</button>
-  {% if not cfg('form_endpoint') and highlights %}<p class="small no-backend-note">{{ fill('form_endpoint') }}</p>{% endif %}
-  {% set rt = t(F.reply_line) %}{% if rt %}<p class="small">{{ rt }}</p>{% endif %}
+  {# Without an endpoint site.js handles the click and sends nothing. Until it runs, the button stays off, so no browser can post the fields. #}
+  <button type="submit" class="btn btn-primary btn-submit"{% if not cfg('form_endpoint') %} disabled{% endif %}>{{ submit }}</button>
 </form>
 {% endmacro %}
 

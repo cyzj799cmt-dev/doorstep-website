@@ -14,13 +14,14 @@
 <link rel="icon" href="{{ root('favicon.svg') }}" type="image/svg+xml">
 <script src="{{ asset('site.js') }}?v={{ version }}" defer></script>
 </head>
-<body data-page="404" data-lang="{{ lang }}" data-persona="" data-gtm="{{ cfg('gtm_id') }}" data-ga4="{{ cfg('ga4_id') }}" data-thanks="{{ url('thanks') }}" data-start="{{ url('start') }}"{% if highlights %} data-fill-label="{{ common.ph.fill }}"{% endif %}>
+<body data-page="404" data-lang="{{ lang }}" data-persona="" data-gtm="{{ cfg('gtm_id') }}" data-ga4="{{ cfg('ga4_id') }}" data-thanks="{{ url('thanks') }}" data-start="{{ url('start') }}">
 <a class="skip" href="#main">{{ common.skip }}</a>
 <header class="site-header">
   <div class="wrap header-in">
     <a class="brand" href="{{ url('home', 'en') }}">{{ ui.icon('door', 'brand-mark') }}<span>Doorstep</span></a>
   </div>
 </header>
+<aside class="demo-note" aria-label="{{ common.demo_notice_label }}"><p class="wrap">{{ en.common.demo_notice }} <span lang="pl">{{ pl.common.demo_notice }}</span></p></aside>
 <main id="main" tabindex="-1">
   <section class="hero hero-plain" aria-labelledby="h1">
     <div class="wrap narrow">

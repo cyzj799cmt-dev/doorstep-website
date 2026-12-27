@@ -13,85 +13,13 @@ common:
   source_label: "Source"
   record_title: "At a glance"
   crumbs_label: "Breadcrumb"
-  org_description: "Housing search in Warsaw, done for you: we find, check, negotiate and book, and you choose."
   ph:
     fill: "FILL IN"
     confirm: "confirm"
     unset: "to be set"
   fill_labels:
-    site_url: "website address"
     og_image: "social sharing image"
-    search_console_verification: "Search Console code"
-    legal_name: "legal name"
-    legal_form: "legal form"
-    nip: "NIP"
-    regon: "REGON"
-    krs_or_ceidg: "KRS or CEIDG number"
-    registered_address: "registered address"
-    oc_insurer: "OC insurer"
-    oc_policy: "OC policy number"
-    email: "email"
-    phone: "phone"
-    whatsapp: "WhatsApp number"
-    instagram: "Instagram"
-    linkedin: "LinkedIn"
-    booking_url: "call booking link"
-    contact_hours: "hours when we answer"
-    reply_time: "reply time"
-    payment_methods: "payment details"
-    team_1_name: "name of founder 1"
-    team_1_role: "role of founder 1"
-    team_1_languages: "languages of founder 1"
-    team_1_photo: "photo of founder 1"
-    team_1_bio: "one line about founder 1"
-    team_2_name: "name of founder 2"
-    team_2_role: "role of founder 2"
-    team_2_languages: "languages of founder 2"
-    team_2_photo: "photo of founder 2"
-    team_2_bio: "one line about founder 2"
-    team_3_name: "name of founder 3"
-    team_3_role: "role of founder 3"
-    team_3_languages: "languages of founder 3"
-    team_3_photo: "photo of founder 3"
-    team_3_bio: "one line about founder 3"
-    team_4_name: "name of founder 4"
-    team_4_role: "role of founder 4"
-    team_4_languages: "languages of founder 4"
-    team_4_photo: "photo of founder 4"
-    team_4_bio: "one line about founder 4"
-    team_5_name: "name of founder 5"
-    team_5_role: "role of founder 5"
-    team_5_languages: "languages of founder 5"
-    team_5_photo: "photo of founder 5"
-    team_5_bio: "one line about founder 5"
-    team_6_name: "name of founder 6"
-    team_6_role: "role of founder 6"
-    team_6_languages: "languages of founder 6"
-    team_6_photo: "photo of founder 6"
-    team_6_bio: "one line about founder 6"
-    story_founder: "name of the founder whose flat was cancelled"
-    sample_signer: "first name for the sample note"
-    team_contact_students: "named contact for students"
-    team_contact_parents: "named contact for parents"
-    team_contact_professionals: "named contact for professionals"
-    team_contact_partners: "named contact for partners"
-    viewing_photo: "photo from a real viewing"
-    viewing_checklist: "viewing checklist"
-    districts_by_campus: "districts by campus"
-    aftercare_contact: "contact for landlord problems"
-    capacity_per_intake: "cases per intake"
-    university_annual_fee: "annual university fee"
-    data_processing_summary: "data handling summary"
-    liability_terms: "liability terms"
-    references: "references"
-    proposal_pdf: "proposal PDF"
-    first_week_content: "first-week content"
-    privacy_policy_body: "privacy policy text"
-    terms_body: "terms of service text"
     form_endpoint: "form backend not connected"
-    gtm_id: "GTM container ID"
-    ga4_id: "GA4 measurement ID"
-    shortlist_days: "number of days"
   nav:
     label: "Main"
     home: "Home"
@@ -111,39 +39,24 @@ common:
     terms: "Terms"
   cta:
     start: "Start my search"
-    whatsapp: "Message us on WhatsApp"
+    whatsapp: "WhatsApp status"
     whatsapp_short: "WhatsApp"
-    proposal: "Request a written proposal"
-    partnership: "Ask about a partnership"
-  wa_text:
-    default: "Hi Doorstep, I'm looking for a place in Warsaw."
-    students: "Hi Doorstep, I'm coming to Warsaw for a semester. My dates: "
-    parents: "Hi Doorstep, my child starts a degree in Warsaw and I'd like to talk."
-    professionals: "Hi Doorstep, I start a job in Warsaw and need a furnished flat. My start date: "
-    start: "Hi Doorstep, I'd rather send my brief here: "
-    thanks: "Hi Doorstep, I just sent you a form."
   bar:
     label: "Quick actions"
-    book_call: "Book a call"
-    proposal: "Request a proposal"
-    partnership: "Ask about partnership"
-    email: "Email"
+    book_call: "Call form"
+    proposal: "Request form"
+    partnership: "Partner form"
+    email: "Contact"
   footer:
-    tagline: "Housing search in Warsaw, done for you. Warsaw only."
-    founded: "Founded in autumn 2026 by six Lazarski University students. Our own business, not a university service."
-    help_title: "Ask us"
-    whatsapp_label: "WhatsApp"
-    email_label: "Email:"
-    contact_page: "All ways to reach us"
-    hours: "{?We answer: [[fill:contact_hours]]?}"
-    languages: "We speak [[confirm:languages]]."
+    tagline: "Housing search in Warsaw. Warsaw only."
+    founded: "A fictional project by six Lazarski University students, independent of the university."
+    help_title: "Contact"
+    whatsapp_label: "WhatsApp status"
+    contact_page: "Contact status"
     nav_title: "Pages"
-    legal_title: "Company"
+    legal_title: "Project"
     legal_lines:
-      - "[[fill:legal_name]] {?· [[fill:legal_form]]?}"
-      - "NIP [[fill:nip]]"
-      - "{?REGON [[fill:regon]] · ?}KRS/CEIDG [[fill:krs_or_ceidg]]"
-      - "OC insurance: [[fill:oc_insurer]]"
+      - "Nothing is sold here."
     cookie_settings: "Cookie settings"
   consent:
     title: "Cookies"
@@ -158,54 +71,56 @@ common:
     maps_hint: "Loads Google Maps on the contact page."
     save: "Save my choice"
   checked_card:
-    stamp_person: "Checked in person"
-    stamp_video: "Checked on live video"
+    stamp: "Blank example"
     sample: "Sample"
-    photo: "[Photo from a real viewing]"
+    photo: "No photo in this example"
+    method: "How it was checked"
+    start: "Start date, in writing"
+    end: "End date, in writing"
     rent: "Rent"
-    czynsz: "[[pl:Czynsz administracyjny]] <span class='muted'>building charge</span>"
-    utilities: "Utilities <span class='muted'>([[pl:media]])</span>"
+    czynsz: "Building charge <span class='muted'>if not in the rent</span>"
+    utilities: "Utilities <span class='muted'>if not in the rent</span>"
     total: "You pay each month"
-    deposit: "Deposit <span class='muted'>([[pl:kaucja]], once)</span>"
+    deposit: "Deposit <span class='muted'>once, separate</span>"
+    blank: "—"
     empty: "— PLN"
-    note: "“{?[[fill:sample_signer]] here. ?}I saw the flat this morning. The video is in your WhatsApp.”"
-    sr_caption: "Sample of what a checked option looks like. Values appear once real data exists."
+    note: "The lines are blank because this is an example, not a real offer."
   promises:
-    title: "Three things we promise"
+    title: "What the service is built on"
     items:
-      - title: "Someone has been inside"
-        text: "Every flat we offer has been visited in person or checked live on video by one of us before you pay anything."
+      - title: "Every option is checked"
+        text: "We check each home on your shortlist in person or by live video before you decide, and tell you which."
       - title: "You only choose"
-        text: "You tell us your budget, dates and area once. We send a shortlist, arrange viewings and handle the landlord, in Polish where needed."
-      - title: "You arrive to keys"
-        text: "The contract is in a language you understand, the handover is documented, and you walk in on the day you land."
+        text: "You tell us your budget, dates and area once. We compare the offers and speak to the landlord, in Polish where needed."
+      - title: "You know what you sign"
+        text: "We go through the contract with you in plain English and record the handover with photos."
   nonneg:
     title: "Four things we don't bend on"
     items:
       - title: "A named person on every case"
-        text: "Software can sort offers. A person checks the flat and answers you."
+        text: "Software can sort offers. A person checks the home and answers you."
       - title: "Nothing paid before it is checked"
-        text: "We never ask you to send money for a flat no one has verified."
-      - title: "We say who pays us"
-        text: "If a landlord or residence pays us a fee for your placement, you see it before you decide."
+        text: "We never ask you to send money for a home no one has checked."
+      - title: "Partners pay us nothing"
+        text: "Universities, landlords and residences don't pay us, so no one can buy a place on your shortlist."
       - title: "A fixed fee, not a share of your rent"
         text: "Our fee does not rise when your rent does, so we have no reason to push you higher."
   steps:
     title: "From your message to your keys"
     pay_label: "You pay here"
-    not_instant: "A checked shortlist takes days. We won't book an unseen flat tonight."
+    not_instant: "We can't promise how long a search takes. It depends on your dates, your budget and what landlords accept."
     items:
       - title: "Tell us once"
-        text: "Dates, budget, campus or workplace, in one message. Searches start up to 8 weeks before you arrive."
-      - title: "Get 3–5 checked options"
-        text: "Every option has been visited in person or checked live on video by one of us. The full monthly cost is one number."
-      - title: "View them live"
-        text: "On video with one of us, or in person if you're already here."
+        text: "Dates, budget, campus or workplace, in one brief."
+      - title: "Compare three to five checked options"
+        text: "We check each one in person or by live video and name the method. The monthly costs are listed line by line."
+      - title: "See them for yourself"
+        text: "By live video with one of us, or in person if you're already here."
       - title: "Sign a contract you understand"
-        text: "We walk you through it in plain English and handle the landlord in Polish. Our fee: [[confirm:pay_on_signing]], not before."
+        text: "We go through it in plain English and speak to the landlord in Polish. Our fee is due now, not before."
         pay: true
-      - title: "Walk in on the day you land"
-        text: "Keys, and a handover record with photos."
+      - title: "Collect your keys"
+        text: "Keep a handover record with photos."
   price:
     student:
       name: "Student Search"
@@ -214,26 +129,24 @@ common:
     included_title: "Included"
     not_included_title: "Not included"
     included:
-      - "A needs call"
       - "A shortlist of 3–5 checked options"
-      - "Viewings, in person or on live video"
-      - "All contact with the landlord, in Polish where needed"
-      - "A plain-English walk-through of the contract"
-      - "A photo handover record"
+      - "A check of each option, in person or by live video"
+      - "Contact with the landlord, in Polish where needed"
+      - "A plain-English look at the contract"
+      - "A handover record with photos"
     not_included:
       - "Rent"
       - "The deposit, usually one month's rent"
       - "Legal advice"
       - "The move itself"
-    who_pays_note: "If a residence or landlord pays us for your placement, you'll see it on your shortlist."
+    who_pays_note: "Universities, landlords and residences pay us nothing."
   checkus:
     items:
-      - text: "Registered business: NIP [[fill:nip]] · KRS/CEIDG [[fill:krs_or_ceidg]]."
-        proof: "https://www.podatki.gov.pl/wykaz-podatnikow-vat-wyszukiwarka/"
-        proof_label: "Check the NIP in the official register"
-      - text: "OC liability insurance: [[fill:oc_insurer]], policy [[fill:oc_policy]]."
-      - text: "A named person on every case. You know who checks your flat and who answers you."
-      - text: "We say who pays us. If a landlord or residence pays us for your placement, you see it before you decide."
+      - text: "We have no registration number, insurance policy or reviews to show."
+        absent: true
+      - text: "Every option on a shortlist would say how it was checked: in person or by live video."
+      - text: "Universities, landlords and residences pay us nothing."
+      - text: "The fee is due only when a lease is signed."
   not_list:
     title: "What we are not"
     items:
@@ -242,20 +155,18 @@ common:
       - title: "Not a percentage agency"
         text: "Our fee does not follow the rent."
       - title: "Not lawyers"
-        text: "We walk you through the contract in plain English. We don't give legal advice."
+        text: "We go through the contract in plain English. We don't give legal advice."
       - title: "Not instant"
-        text: "A checked shortlist takes days. We won't book an unseen flat tonight, and we don't apologise for that."
+        text: "We won't recommend a flat nobody has checked, even if you need one tonight."
       - title: "Not for stays under a month"
         text: "Short stays belong to hotels and holiday lets."
       - title: "Not a relocation firm for companies"
         text: "Companies with their own relocation department don't need us."
-  team:
-    - {key: "1", photo_caption: "[Team photo 1]"}
-    - {key: "2", photo_caption: "[Team photo 2]"}
-    - {key: "3", photo_caption: "[Team photo 3]"}
-    - {key: "4", photo_caption: "[Team photo 4]"}
-    - {key: "5", photo_caption: "[Team photo 5]"}
-    - {key: "6", photo_caption: "[Team photo 6]"}
+  support:
+    title: "If something goes wrong in the first 14 days"
+    text: "If a serious problem arises within 14 days of move-in, the payer can choose a full refund of the service fee or a new search at no charge. Rent and deposits are excluded. We cannot guarantee a replacement home or date."
+  demo_notice: "Fictional university project. No bookings or enquiries are accepted. Please do not enter personal data."
+  demo_notice_label: "About this demonstration"
   forms:
     required: "(required)"
     optional: "(optional)"
@@ -265,10 +176,9 @@ common:
     consent: "I agree that Doorstep uses these details to reply to this enquiry."
     privacy_link: "How we handle your data"
     next_year: "Write to me before the next academic year."
-    no_backend: "Form backend not connected. Nothing was sent."
+    no_backend: "This is a demonstration. Nothing was sent."
     sending: "Sending…"
-    failed: "That didn't go through. Please try again, or message us on WhatsApp."
-    reply_line: "{?We reply within [[fill:reply_time]].?}"
+    failed: "That didn't go through. Nothing was sent."
     errors:
       required: "Fill in this field."
       who: "Tell us who is searching."
@@ -411,18 +321,24 @@ common:
 
 home:
   meta:
-    title: "Doorstep · Checked housing in Warsaw, fixed fee"
-    description: "We find, check, negotiate and book a room or flat in Warsaw before you arrive. One of us has been inside every flat. A fixed fee you know upfront."
+    title: "Housing search in Warsaw | Doorstep"
+    description: "Moving to Warsaw? Compare a checked shortlist for students or professionals and see who pays, what we check and when the fee is due."
   hero:
-    eyebrow: "Warsaw · housing search, done for you"
-    title: "Arrive to a home that’s real, checked and yours."
-    lead: "We find, check, negotiate and book. You choose. One of us has been inside every flat before you pay anything."
+    eyebrow: "Warsaw · housing search"
+    title: "Housing search in Warsaw from abroad"
+    lead: "Tell us your dates, budget and area once. We compare three to five homes for you, check each one in person or by live video, and say which method we used."
     chips:
-      - "[[confirm:fee_student]] fixed fee"
+      - "[[confirm:fee_student]] for students"
       - "[[confirm:pay_on_signing]]"
       - "3–5 checked options"
+  answer:
+    title: "Which search fits your move?"
+    sub: "Who pays for the search?"
+    text: "Students or their parents pay 690 PLN. Professionals pay 1,290 PLN. The fee is due only when a lease is signed."
+    links:
+      - {label: "Compare student options", href: "[[url:students]]"}
+      - {label: "Moving for work", href: "[[url:professionals]]"}
   doors:
-    title: "Which one sounds like you?"
     people:
       - {quote: "I’m coming for a semester and still don’t have a room.", link: "For exchange and degree students", page: "students", persona: "lena"}
       - {quote: "My child starts a degree in Warsaw and I can’t check flats from here.", link: "For parents", page: "parents", persona: "katrin"}
@@ -443,204 +359,207 @@ home:
       source: "Agencies usually charge around one month’s rent, on top of the deposit (IBB PAS Welcome Center, accommodation guide). A room costs 1,400–2,200 PLN a month (Kozminski University, May 2026)."
   checkus:
     eyebrow: "Check us"
-    title: "We’re new. Here’s how to check us."
-    intro: "We have no reviews yet, so we show none. This is what you can verify."
-    link: "Registration and insurance details"
+    title: "What we can and can’t show you"
+    intro: "This is a fictional student project, so there is nothing to look up in a register."
+    link: "More about the project"
   story:
-    heading: "Why we exist"
-    text: "Two months before term, one of us{? ([[fill:story_founder]])?} had a flat in Warsaw confirmed. It was cancelled, leaving two weeks to find a new one from abroad. We built the service we would have paid for."
-    meta: "Six founders · Lazarski University students"
-    link: "Meet us"
+    heading: "Why we designed this"
+    text: "One of us had a flat in Warsaw confirmed and lost it shortly before term. We designed the service we would have wanted."
+    meta: "Six Lazarski University students"
+    link: "Read the story"
   guides:
     title: "Before you search"
     read: "Read the guide"
     items:
       - page: "guide_fake"
         label: "Guide · 5 signs"
-        title: "How to spot a fake Warsaw listing"
+        title: "How to check a Warsaw listing"
         text: "Five patterns, and what to do instead. Never send a deposit for a flat nobody has seen."
       - page: "guide_words"
         label: "Guide · 8 words"
-        title: "Words in your Polish rental contract"
-        text: "[[pl:Czynsz]], [[pl:kaucja]], [[pl:umowa najmu]] and five more, each explained once."
+        title: "Polish rental terms in plain English"
+        text: "[[pl:Czynsz]], [[pl:kaucja]], [[pl:umowa najmu]] and five more, grouped by when you pay."
   final:
-    title: "Tell us your dates, budget and campus."
-    text: "We’ll come back with three to five options. Searches start up to 8 weeks before you arrive."
+    title: "See what a search brief asks."
+    text: "Dates, budget and campus or workplace. The form is a preview and sends nothing."
 
 students:
   meta:
-    title: "Rooms for exchange and degree students in Warsaw | Doorstep"
-    description: "A room for your semester in Warsaw, seen by one of us before you pay. Stays of 4–12 months, landlord handled in Polish, full monthly cost in one number."
+    title: "Student accommodation in Warsaw | Doorstep"
+    description: "Compare three to five rooms or flats checked in person or by live video. Student Search costs 690 PLN only if you sign a lease."
   hero:
-    eyebrow: "For exchange and degree students"
-    title: "Coming for a semester? Land with a room someone has seen."
-    lead: "Tell us your dates, budget and campus once. We send three to five checked options for stays of 4 to 12 months, and handle the landlord in Polish."
+    eyebrow: "For Erasmus, exchange and degree students"
+    title: "Student accommodation in Warsaw for one semester"
+    lead: "Compare three to five rooms or flats for a stay of 4 to 12 months. We check each one in person or by live video and speak to the landlord in Polish."
     cta: "Send my dates"
-    cta_wa: "Ask on WhatsApp first"
+    cta_wa: "WhatsApp status"
     record:
-      - {k: "Stays", v: "4–12 months"}
+      - {k: "Stays", v: "4–12 months, depending on the offer"}
       - {k: "You get", v: "3–5 checked options"}
-      - {k: "Viewings", v: "In person or on live video"}
+      - {k: "Checks", v: "In person or by live video"}
       - {k: "Fee", v: "[[confirm:fee_student]]"}
       - {k: "You pay", v: "[[confirm:pay_on_signing]]"}
       - {k: "Landlord", v: "Handled in Polish"}
-  questions:
-    title: "The four questions everyone asks"
+  answer:
+    title: "Can I rent for five months?"
+    sub: "Who confirms my dates?"
+    text: "We ask the landlord to confirm both dates in writing. A five-month stay depends on the individual offer."
+    links:
+      - {label: "Check a listing", href: "[[url:guide_fake]]"}
+  checks:
+    title: "Three checks before you choose"
+    method: "How we check"
     items:
       - id: "real"
-        q: "Is this offer real, or a scam?"
-        a:
-          - "Every flat we send has been visited in person or checked live on video by one of us, before you pay anything. You get the video."
-          - "Never send a deposit for a flat nobody has seen. We never ask you to."
-        link: {page: "guide_fake", label: "How to spot a fake Warsaw listing"}
-      - id: "short"
-        q: "Can I rent for five months only?"
-        a:
-          - "Yes. We search for stays of 4 to 12 months and tell landlords your dates in the first message, so nobody wastes your time."
-          - "[[confirm:shortlist_accepts_dates]]"
+        title: "Room"
+        method: "In person or by live video. Every option says which."
+        text: "We compare the room with the advert and ask who has the right to rent it out."
+      - id: "dates"
+        title: "Dates"
+        method: "In writing, from the landlord."
+        text: "You see the start date and the end date the landlord has confirmed, side by side with yours."
       - id: "cost"
-        q: "What do [[pl:czynsz]] and [[pl:kaucja]] add to the price?"
-        a:
-          - "[[pl:Czynsz administracyjny]] is the building charge. It comes on top of the rent, and the price we show you includes it. [[pl:Kaucja]] is the deposit, usually one month’s rent, paid once."
-          - "We show you one monthly number with everything in it, and the deposit on its own line:"
-      - id: "campus"
-        q: "How far is it from my campus?"
-        a:
-          - "You tell us your university. We search around it {?[[confirm:travel_time_per_option]]?}."
-          - "{?Which districts work for which campus: [[fill:districts_by_campus]]?}"
+        title: "Cost"
+        method: "Line by line, from the written offer."
+        text: "We start with the rent and add only the recurring charges and utilities it does not already include, so nothing is counted twice. The deposit has its own line, because you pay it once."
   price_title: "What it costs"
   brief:
-    title: "Send us your dates"
-    text: "Six questions. A named person reads your answers and replies."
+    title: "Prepare your dates"
+    text: "Your dates, budget and university are what a search starts with."
   contact:
-    title: "Who answers you"
-    text: "One person handles your search, from your first message to your keys."
+    title: "Who would answer you"
+    text: "One named person would handle your search, from your first message to your keys."
   faq:
     title: "Before you ask"
     items:
+      - id: "students_campus"
+        anchor: "campus"
+        q: "How far is it from my campus?"
+        a: "You tell us your university and we search around it. Compare the travel time for each option before you choose."
       - id: "students_shortest"
+        anchor: ""
         q: "What’s the shortest stay you handle?"
-        a: "Four months for students. We don’t do stays under a month: those belong to hotels and holiday lets."
+        a: "Four months for students. Stays under a month belong to hotels and holiday lets."
       - id: "students_legal"
+        anchor: ""
         q: "Do you check the contract legally?"
-        a: "No, we’re not lawyers. We walk you through the contract in plain English before you sign, but we don’t give legal advice."
-      - id: "students_languages"
-        q: "Which languages do you speak?"
-        a: "[[confirm:languages]]. With the landlord, we speak Polish."
+        a: "No, we’re not lawyers. We go through the contract with you in plain English before you sign, but we don’t give legal advice."
       - id: "students_nothing"
+        anchor: ""
         q: "What if nothing on the shortlist fits?"
-        a: "[[confirm:no_home_no_fee]] [[confirm:pay_on_signing]]."
-      - id: "students_abroad"
-        q: "How do I pay from abroad?"
-        a: "By bank transfer when you sign. {?Payment details: [[fill:payment_methods]]?}"
+        a: "[[confirm:no_home_no_fee]] The fee is due only when you sign a lease."
   share:
     title: "Coming with other students?"
     text: "Send this page to your incoming students’ group."
     button: "Copy the link"
     copied: "Link copied. Paste it in your group chat."
-    wa: "Message us on WhatsApp"
+    wa: "WhatsApp status"
 
 parents:
   meta:
-    title: "Your child’s first flat in Warsaw, checked | Doorstep"
-    description: "We find and check a safe, legal flat for your child in Warsaw and explain the contract. You and your child decide together. Talk to a named person first."
+    title: "Warsaw student housing for parents | Doorstep"
+    description: "Helping your child rent from abroad? See the checked options together, review the 690 PLN fee and understand the first 14 days."
   hero:
     eyebrow: "For parents"
-    title: "Your child’s first flat in Warsaw, checked by someone who’s been inside."
-    lead: "We find, check and explain the contract. You and your child decide together, and you talk to a named person before you pay anything."
-    cta: "Book a [[confirm:call_length]] call with a named person"
-    cta_email: "Email us"
+    title: "Warsaw student housing for parents"
+    lead: "You and your child look at the same checked options and decide together. Every option says how it was checked: in person or by live video."
+    cta: "Preview the call form"
+    cta_email: "Contact status"
     record:
       - {k: "For", v: "Students starting a degree, and the parents who pay"}
-      - {k: "You talk to", v: "A named person"}
+      - {k: "Checks", v: "In person or by live video"}
       - {k: "Fee", v: "[[confirm:fee_student]]"}
       - {k: "You pay", v: "[[confirm:pay_on_signing]]"}
-      - {k: "Contract", v: "Walked through in plain English"}
-      - {k: "Handover", v: "Documented with photos"}
+      - {k: "Contract", v: "Explained in plain English"}
+      - {k: "Handover", v: "Recorded with photos"}
+  answer:
+    title: "What can we review together?"
+    sub: "Who chooses the remedy?"
+    text: "You and your child can compare the same homes. If a serious issue arises within 14 days of move-in, the payer chooses a full service-fee refund or a free new search."
+    links:
+      - {label: "Read the limits", href: "[[url:how]]"}
+      - {label: "See the student page", href: "[[url:students]]"}
   real:
-    title: "Is this company real?"
+    title: "Is this a real company?"
     text:
-      - "A fair question. Doorstep was founded in autumn 2026 by six students at Lazarski University. We have no reviews yet, so we show none."
-      - "This is what you can check before you pay us anything:"
-    link: "Registration and insurance details"
+      - "No. Doorstep is a fictional project by six Lazarski University students, independent of the university."
+      - "So this is what you can and can’t check:"
+    link: "More about the project"
   safe:
-    title: "Safe area, legal contract, protected deposit"
+    title: "What we check, and what we can’t promise"
     items:
-      - title: "What we check at a viewing"
+      - title: "The home"
         text:
-          - "One of us visits the flat in person or checks it live on video, and you get the video."
-          - "{?Our viewing checklist: [[fill:viewing_checklist]]?}"
-      - title: "The contract, in plain English"
+          - "We check each option in person or by live video and tell you which. A check reduces the risk of a false listing. It cannot guarantee that a home or an area is safe."
+      - title: "The contract"
         text:
-          - "Before anyone signs, we walk you and your child through the contract in plain English. The landlord side is handled in Polish."
-          - "We’re not lawyers and don’t give legal advice."
+          - "Before anyone signs, we go through the contract with you and your child in plain English. We’re not lawyers and don’t give legal advice."
       - title: "The deposit"
         text:
-          - "The deposit ([[pl:kaucja]]) is usually one month’s rent. It is paid once, and the handover record with photos documents the flat on the first day."
+          - "The deposit ([[pl:kaucja]]) is usually one month’s rent, paid once to the landlord. A handover record with photos shows the condition of the flat on the first day."
         source: "Deposit size: Kozminski University, student living costs (May 2026)."
       - title: "The full cost"
         text:
-          - "Rent, the building charge ([[pl:czynsz administracyjny]]) and utilities as one monthly number, and the deposit on its own line."
-          - "[[confirm:written_cost_summary]]"
+          - "Rent, then the building charge and utilities that the rent does not already include. The deposit has its own line."
   together:
     title: "How you and your child choose together"
     step: "Step"
     you: "You"
     child: "Your child"
     rows:
-      - {you: "Tell us the budget and the start date on a call.", child: "Tells us the campus and what matters day to day."}
-      - {you: "See the same shortlist, with the full monthly cost.", child: "Watches the viewing videos and picks a favourite."}
-      - {you: "Ask us anything about the area, the contract or the deposit.", child: "Can veto any option. Nothing goes ahead without a yes."}
-      - {you: "Pay the deposit, and our fee ([[confirm:pay_on_signing]]).", child: "Signs the contract after our walk-through."}
-      - {you: "Get the handover record with photos.", child: "Walks in on arrival day and collects the keys."}
+      - {you: "Agree the budget and the start date.", child: "Says which campus it is and what matters day to day."}
+      - {you: "See the same shortlist, with the monthly costs line by line.", child: "Compares the rooms and picks a favourite."}
+      - {you: "Ask about the area, the contract or the deposit.", child: "Can veto any option. Nothing goes ahead without a yes."}
+      - {you: "Pay our fee when the lease is signed.", child: "Signs the lease after we have gone through it together."}
+      - {you: "Keep a copy of the handover record.", child: "Checks the flat and collects the keys."}
   after:
-    title: "After move-in: who you call"
+    title: "After move-in"
     text:
-      - "You’ll be far away when the first thing breaks, and the landlord speaks Polish. So for us, the search doesn’t end at the keys."
+      - "You’ll be far away when the first thing breaks. Agree with your child who writes to the landlord, and keep the handover record where you can both find it."
     items:
-      - "[[confirm:first_month_checkin]]"
-      - "{?For problems with the landlord: [[fill:aftercare_contact]]?}"
-      - "The handover is documented with photos, so there is a record of the flat on day one."
+      - "Note the date a problem starts and take photos."
+      - "Compare it with the handover record from day one."
   price_title: "What it costs"
   call:
-    title: "Book a [[confirm:call_length]] call"
-    text: "Ask about the area, the contract and our insurance. A named person answers."
-    new_tab_warning: "The booking page opens in a new tab."
-    booking_fallback: "Until then, this form sends us a call request."
+    title: "Preview the call form"
+    text: "These are the details a call request would ask for."
   faq:
     title: "Before you ask"
     items:
       - id: "parents_lawyers"
         q: "Are you lawyers?"
-        a: "No. We walk you and your child through the contract in plain English, but we don’t give legal advice."
+        a: "No. We go through the contract with you and your child in plain English, but we don’t give legal advice."
       - id: "parents_not_covered"
         q: "What doesn’t the fee cover?"
         a: "Rent, the deposit (usually one month’s rent), legal advice and the move itself."
       - id: "parents_pay"
         q: "Can I pay for my child’s search?"
-        a: "[[confirm:payer_differs]]"
-      - id: "parents_languages"
-        q: "Which languages do you speak?"
-        a: "[[confirm:languages]]. With the landlord, we speak Polish."
+        a: "Yes. You can pay the 690 PLN fee when the lease is signed, and your child can still be the tenant."
   contact:
-    title: "Who answers you"
-    text: "One named person handles your child’s search and answers your questions."
+    title: "Who would answer you"
+    text: "One named person would handle your child’s search and answer your questions."
 
 professionals:
   meta:
-    title: "Furnished flats for 3–12 months in Warsaw | Doorstep"
-    description: "Starting a job in Warsaw? We find a furnished flat for 3–12 months, view it for you and send the video. A fixed fee you know upfront, not a month’s rent."
+    title: "Warsaw relocation housing | Doorstep"
+    description: "Starting work in Warsaw? Check dates, furnishings and commuting options before choosing. Professional Search costs 1,290 PLN at signing."
   hero:
-    eyebrow: "For professionals on 3–12-month contracts"
-    title: "Starting a job in Warsaw? A furnished flat for 3–12 months, without losing your first month."
-    lead: "Professional Search costs [[confirm:fee_professional]]. [[confirm:pay_on_signing]]. We find, check and view flats for you, so your first weeks don’t go on hotel nights."
-    cta: "Send my brief"
+    eyebrow: "For professionals staying 3–12 months"
+    title: "Warsaw relocation housing for your first months at work"
+    lead: "Compare three to five furnished flats before your job starts. We check each one in person or by live video, so you don’t have to leave work for viewings."
+    cta: "Review the brief"
     record:
-      - {k: "Stays", v: "3–12 months"}
+      - {k: "Stays", v: "3–12 months, depending on the offer"}
       - {k: "You get", v: "3–5 checked options"}
-      - {k: "Viewings", v: "We go, you get the video"}
+      - {k: "Checks", v: "In person or by live video"}
       - {k: "Fee", v: "[[confirm:fee_professional]]"}
       - {k: "You pay", v: "[[confirm:pay_on_signing]]"}
+  answer:
+    title: "Can I move in before work starts?"
+    sub: "What will the landlord confirm?"
+    text: "We ask for written dates and a furniture list. Compare the handover date with your first day at work before you sign."
+    links:
+      - {label: "See the fee", href: "[[url:how#price]]"}
   stated:
     title: "Stated before you ask"
     fee_title: "The fee"
@@ -653,344 +572,352 @@ professionals:
     items:
       - title: "Contracts shorter than 12 months"
         text:
-          - "Many landlords want 12 months. We search for stays of 3 to 12 months and give your dates in the first message."
-      - title: "Landlords who accept foreigners"
+          - "Many landlords want 12 months. We ask about your dates first, and whether a shorter stay works depends on the offer."
+      - title: "Tenants from abroad"
         text:
-          - "[[confirm:foreigner_friendly_landlords]]"
-          - "We handle the conversation with the landlord in Polish."
+          - "We ask each landlord whether they accept tenants from abroad before we compare the flat, and speak to them in Polish."
   view:
-    title: "We view it for you"
+    title: "We check it for you"
     text:
-      - "Viewings clash with work. One of us goes, films the flat and sends you the video, so you don’t leave the office."
-      - "You decide from the video, or come along after work if you’d rather see it yourself."
+      - "Viewings clash with work. One of us checks the flat in person or by live video, and the shortlist says which."
+      - "You decide from the comparison, or join a viewing if you’re already in Warsaw."
   fast:
-    title: "How fast?"
+    title: "How long does it take?"
     text:
-      - "A checked shortlist takes days, not weeks. {?Usually [[confirm:shortlist_days]].?}"
-      - "We won’t book an unseen flat tonight: checking is the part that takes the days."
+      - "We can’t promise a date. It depends on your start date, your budget and which landlords accept your stay."
+      - "We won’t recommend a flat nobody has checked."
   setup:
     title: "Internet, utilities, registration"
     text:
-      - "Your first week comes with Polish admin. We’re preparing [[confirm:setup_list]]."
-    link: "See the first-week sheet"
+      - "Your first week comes with Polish admin. Our checklist covers the keys, the meters and what to sort out next. We help with housing only, not with visas or work permits."
+    link: "Open the move-in checklist"
   price_title: "What it costs"
   brief:
-    title: "Send your brief"
-    text: "A few questions. A named person reads your answers and replies on WhatsApp or by email."
+    title: "What the brief asks"
+    text: "Your job start date, budget and workplace are what a search starts with."
   hr:
     title: "Moving colleagues here too?"
-    text: "Tell your HR team about us. One search per person, each for the same fixed fee."
+    text: "One search covers one person, each for the same fixed fee."
   contact:
-    title: "Who answers you"
-    text: "One person handles your search, on WhatsApp and by email."
+    title: "Who would answer you"
+    text: "One named person would handle your search from the brief to the keys."
   faq:
     title: "Before you ask"
     items:
       - id: "pro_shortest"
         q: "What’s the shortest stay?"
-        a: "Three months. We don’t do stays under a month."
+        a: "Three months. Stays under a month belong to hotels and holiday lets."
       - id: "pro_relocation"
         q: "Are you a relocation firm?"
-        a: "No. If your company has a relocation department, you don’t need us. We help people whose employer doesn’t offer relocation support."
+        a: "No. We search for housing only. If your employer already arranges your move, you don’t need us."
       - id: "pro_legal"
         q: "Do you give legal advice?"
-        a: "No. We walk you through the contract in plain English before you sign."
-      - id: "pro_languages"
-        q: "Which languages do you speak?"
-        a: "[[confirm:languages]]. With the landlord, we speak Polish."
+        a: "No. We go through the contract with you in plain English before you sign."
 
 universities:
   meta:
-    title: "Partner programme for international offices | Doorstep"
-    description: "Your incoming students arrive to a checked home. One short report per intake, a one-semester pilot, and registration, insurance and data on one page."
+    title: "University housing referrals in Warsaw | Doorstep"
+    description: "Explore a free referral route for incoming students. The university pays no annual fee. Students see the fee before deciding."
   hero:
     eyebrow: "For international offices"
-    title: "Your incoming students arrive to a checked home."
-    lead: "You get one short report per intake, and you can stop after one semester."
-    cta_dd: "See the due diligence page"
+    title: "University housing referrals in Warsaw"
+    lead: "Share a housing guide with incoming students at no cost to the university. Students see the fee before they decide."
+    cta: "Preview the request form"
+    cta_dd: "What you can check"
     record:
-      - {k: "Students pay", v: "[[confirm:fee_university_student]], a reduced fee"}
-      - {k: "University pays", v: "[[fill:university_annual_fee]] per academic year"}
-      - {k: "Pilot", v: "[[confirm:pilot_terms]]"}
-      - {k: "Reporting", v: "One short report per intake"}
+      - {k: "University pays", v: "Nothing"}
+      - {k: "Student or parent pays", v: "[[confirm:fee_student]], at lease signing"}
+      - {k: "Endorsement", v: "None implied"}
       - {k: "Area", v: "Warsaw only"}
+  answer:
+    title: "What can an international office share?"
+    sub: "Does a referral change the fee?"
+    text: "Universities can share this guide free of charge. Student Search still costs 690 PLN at lease signing, whether a student or parent pays."
+    links:
+      - {label: "Read the student offer", href: "[[url:students]]"}
+      - {label: "Check fees", href: "[[url:how#price]]"}
   problem:
     title: "The problem you know"
     text:
-      - "Every September the same housing emails arrive. Every year someone is caught by a listing nobody had checked."
-      - "Most incoming students search from abroad, in a language they can’t read, for stays many landlords don’t want."
+      - "Every September the same housing emails arrive. Most incoming students search from abroad, in a language they can’t read, for stays many landlords don’t want."
     stats:
       - {label: "International students in Poland, 2024/25", value: "108,600"}
       - {label: "Students in Warsaw housed by public residences", value: "about 7%"}
     source: "EurobuildCEE, citing JLL (27 August 2026)."
   what:
-    title: "What the partnership is"
+    title: "How a referral works"
     text:
-      - "You point your incoming students to us, for example in the welcome pack. They pay a reduced fee of [[confirm:fee_university_student]] for the same Student Search. {?The university pays an annual fee of [[fill:university_annual_fee]].?}"
-      - "One agreement per academic year. We work in Warsaw only."
+      - "You point incoming students to our guides, for example in the welcome pack. They decide for themselves whether to use the search."
+      - "The student page and the fee are the same for everyone, with or without a referral."
     record:
-      - {k: "Scope", v: "Student Search for your incoming students: 3–5 checked options, viewings, landlord contact in Polish, contract walk-through, photo handover"}
-      - {k: "Student fee", v: "[[confirm:fee_university_student]]"}
-      - {k: "University fee", v: "[[fill:university_annual_fee]] per year"}
-      - {k: "Term", v: "One academic year"}
+      - {k: "What students get", v: "3–5 options, each checked in person or by live video, contact with the landlord in Polish and a plain-English look at the contract"}
+      - {k: "Student fee", v: "[[confirm:fee_student]], due only when a lease is signed"}
+      - {k: "Cost to the university", v: "None"}
   dd:
-    title: "Due diligence on one page"
-    intro: "What you need before recommending a private business. Polish law requires registration and OC insurance for a rental intermediary; both are in place before our first paid case."
+    title: "What you can check"
+    intro: "Please read this before you refer anyone."
     rows:
-      - {k: "Legal entity", v: "[[fill:legal_name]] {?([[fill:legal_form]])?}"}
-      - {k: "NIP", v: "[[fill:nip]]"}
-      - {k: "REGON", v: "[[fill:regon]]"}
-      - {k: "KRS / CEIDG", v: "[[fill:krs_or_ceidg]]"}
-      - {k: "Registered address", v: "[[fill:registered_address]]"}
-      - {k: "OC insurance", v: "[[fill:oc_insurer]], policy [[fill:oc_policy]]"}
-      - {k: "Data handling (RODO)", v: "[[fill:data_processing_summary]]"}
-      - {k: "Liability", v: "[[fill:liability_terms]]"}
-      - {k: "References", v: "None yet. We are a new business, founded in autumn 2026, and we say so. {?[[fill:references]]?}"}
+      - {k: "Status", v: "A fictional project by six Lazarski University students"}
+      - {k: "Registration and insurance", v: "None to show. The project does not trade"}
+      - {k: "Personal data", v: "The forms on this site send nothing. The privacy notice is still under review"}
+      - {k: "University endorsement", v: "None, including from Lazarski University"}
+      - {k: "References", v: "None"}
   pilot:
-    title: "A pilot with an exit"
+    title: "No commitment"
     text:
-      - "[[confirm:pilot_terms]]"
-      - "You decide after one semester whether to continue."
-    report_title: "One short report per intake"
+      - "There is no contract to sign and no annual fee. You can stop sharing the guide at any time."
+    report_title: "What we don’t report"
     report:
-      - "[[confirm:intake_report]]"
-      - "So that problems reach us before they reach you."
+      - "We don’t share information about individual students with the university."
   contents:
-    title: "What the written proposal contains"
+    title: "Wording your staff can check and use"
     items:
-      - "Scope: what we do for each student, and what we don’t"
-      - "Student price and university fee"
-      - "Data handling under RODO: what we collect, why, and for how long"
-      - "Liability: who is responsible for what"
-      - "Registration and insurance documents"
-      - "Pilot terms and how to end the pilot"
-      - "Reporting: what you receive after each intake"
-    pdf: "One-page summary (PDF)"
+      - "“Doorstep is a fictional housing-search project by students. Our office does not endorse it.”"
+      - "“Student Search costs 690 PLN. The fee is due only when a lease is signed.”"
+      - "“Each option is checked in person or by live video. Rent and the deposit are separate.”"
   form:
-    title: "Request a written proposal"
-    text: "We reply by email with a proposal your head of office can review as it stands."
+    title: "Preview the request form"
+    text: "These are the details a written request would ask for."
   season:
-    title: "We talk before intakes, not during them"
-    text: "August–September and January–February are your busiest months. The time to plan the next intake is the months before."
+    title: "Plan before the intake"
+    text: "August–September and January–February are busy months. The months before are a better time to update housing information."
   contact:
-    title: "Your contact for partnerships"
-    text: "One named person handles the partnership and the reports."
+    title: "Who would answer you"
+    text: "One named person would be the contact for your office."
 
 landlords:
   meta:
-    title: "Residence and landlord partnership in Warsaw | Doorstep"
-    description: "Pay only for a signed tenancy. Tenants who arrive briefed on your house rules and contract. Terms in plain numbers, and tenants see that you pay us."
+    title: "Warsaw landlord partnership | Doorstep"
+    description: "Share available dates, rent, charges and house rules for a Warsaw property. Doorstep charges landlords and residences no commission."
   hero:
     eyebrow: "For residences and landlords"
-    title: "You pay only for a signed tenancy."
-    lead: "Tenants who arrive informed: they have seen your house rules, and we have walked them through the contract before they sign."
-    cta_email: "Email us"
+    title: "Warsaw landlord partnership without commission"
+    lead: "Clear dates, costs and house rules help a tenant compare your property fairly. You pay us nothing."
+    cta: "Preview the partnership form"
+    cta_email: "Contact status"
     record:
-      - {k: "Fee", v: "[[confirm:referral_fee]]"}
-      - {k: "Before signing", v: "Nothing"}
+      - {k: "Commission", v: "None"}
+      - {k: "Fee per signed lease", v: "None"}
       - {k: "Tenants", v: "Exchange and degree students, young professionals"}
       - {k: "Stays", v: "3–12 months"}
+  answer:
+    title: "What should a landlord provide?"
+    sub: "Which costs do we show separately?"
+    text: "Please list rent, building charges, utilities and the deposit separately. Landlords and residences pay us nothing for a signed lease."
+    links:
+      - {label: "Review our process", href: "[[url:how]]"}
+      - {label: "See the project", href: "[[url:about]]"}
   terms:
-    title: "Terms in plain numbers"
+    title: "What it costs you"
     record:
-      - {k: "Referral fee", v: "[[confirm:referral_fee]]"}
-      - {k: "When it is due", v: "Only after a tenancy agreement is signed"}
-      - {k: "Before signing", v: "Nothing: no listing fee, no fee per enquiry"}
+      - {k: "Listing", v: "Nothing"}
+      - {k: "Enquiry", v: "Nothing"}
+      - {k: "Signed lease", v: "Nothing"}
     text:
-      - "The exact terms are set out in a written partnership agreement."
+      - "The person searching pays our fixed fee, or a parent does."
   rules:
     title: "Your rules, shown correctly"
     text:
-      - "[[confirm:rules_checklist]]"
-      - "We present your building as it is: the rooms, the full monthly cost and the rules you give us."
+      - "We show your house rules to the tenant before they decide, and describe the property as we found it."
   briefed:
-    title: "Tenants who arrive briefed"
+    title: "Tenants who know what they sign"
     text:
-      - "Before signing, we walk every tenant through the contract in plain English. At move-in, the handover is documented with photos."
-      - "Fewer questions land on your team in the first week."
+      - "We go through the contract with each tenant in plain English before they sign, and record the handover with photos."
   need:
-    title: "What we need from you"
+    title: "Details that make an offer comparable"
     items:
-      - "Room or flat details, with the full monthly cost"
-      - "Your house rules"
-      - "Access for viewings, in person or on live video"
+      - "The earliest start date and the latest end date"
+      - "Rent, building charges, utilities and the deposit, each on its own line"
+      - "Which of these the rent already includes"
+      - "Furniture and house rules"
+      - "Access for a check, in person or by live video"
       - "A written contract with every tenant"
-    not_for: "We do not work with landlords who will not let us see the flat or will not sign a written contract."
+    not_for: "We don’t compare properties we cannot check, or that come without a written contract."
   summary:
-    title: "A summary after each intake"
+    title: "How we compare your offer"
     text:
-      - "[[confirm:intake_summary_landlords]]"
+      - "We compare your dates, costs and location with what the tenant asked for. That fit is the only reason a property appears on a shortlist."
   open:
-    title: "Tenants see that you pay us"
+    title: "No preferential placement"
     text:
-      - "We tell every tenant who pays us, before they decide. A room is offered because it fits, not because it pays."
-      - "This is one of our four non-negotiables."
+      - "Landlords and residences can’t pay to appear on a shortlist or to move up it."
   form:
-    title: "Ask about a partnership"
-    text: "Tell us about the rooms. We reply by email or phone."
+    title: "Preview the partnership form"
+    text: "These are the details a partnership enquiry would ask for."
   contact:
-    title: "Your contact for partnerships"
-    text: "One named person handles the partnership and the intake summaries."
+    title: "Who would answer you"
+    text: "One named person would be the contact for your property."
 
 how:
   meta:
-    title: "How Doorstep works: steps, fees and who pays us"
-    description: "Five steps from your first message to your keys. The fixed fee for each search, what it covers and what it doesn’t, when you pay, and who else pays us."
+    title: "Doorstep fees | Doorstep"
+    description: "See what Student Search and Professional Search include, when you pay and what happens if a serious problem arises after move-in."
   hero:
     eyebrow: "How it works"
-    title: "From your message to your keys, and what it costs."
-    lead: "We find, check, negotiate and book. You choose. Here is every step, every fee, and who pays us."
+    title: "Doorstep fees and how the search works"
+    lead: "Two fixed fees, five steps, and no payment before a lease is signed."
     cta_price: "See the prices"
+  answer:
+    title: "When do I pay?"
+    sub: "What stays separate?"
+    text: "You pay 690 PLN for Student Search or 1,290 PLN for Professional Search when you sign. Rent and the deposit are separate. We take no landlord commission."
+    links:
+      - {label: "See student checks", href: "[[url:students]]"}
+      - {label: "Review terms", href: "[[url:terms]]"}
   price:
     title: "Prices"
     intro: "One fixed fee per search. It doesn’t rise with your rent."
     head: ["Search", "For", "Stay", "Fee"]
     rows:
       - {name: "Student Search", for: "Exchange and degree students, or a parent paying for one", stay: "4–12 months, room or studio", fee: "[[confirm:fee_student]]"}
-      - {name: "Professional Search", for: "Young professionals whose employer offers no relocation support", stay: "3–12 months, furnished flat", fee: "[[confirm:fee_professional]]"}
-      - {name: "Student Search via your university", for: "Students of a partner university", stay: "4–12 months, room or studio", fee: "[[confirm:fee_university_student]]"}
+      - {name: "Professional Search", for: "People moving to Warsaw for work", stay: "3–12 months, furnished flat", fee: "[[confirm:fee_professional]]"}
     compare_title: "Compared with an agency"
   pays:
     title: "Who pays us"
     text:
-      - "You pay our fixed search fee. Universities in our partner programme pay an annual fee."
-      - "Some residences and landlords pay us a referral fee when a tenancy is signed: [[confirm:referral_fee]]. If that applies to a room on your shortlist, you see it before you decide."
-      - "A room is offered because it fits, not because it pays."
+      - "The person searching pays our fixed fee, or a parent does."
+      - "Universities, landlords and residences pay us nothing. A home is on your shortlist because it fits, not because someone paid."
   faq:
     title: "Questions about how it works"
     items:
-      - id: "how_when_pay"
-        q: "When do I pay?"
-        a: "[[confirm:pay_on_signing]]. [[confirm:no_home_no_fee]]"
       - id: "how_deposit"
         q: "Is the deposit part of your fee?"
         a: "No. The deposit ([[pl:kaucja]]) goes to the landlord and is usually one month’s rent. Our fee is separate."
       - id: "how_long"
         q: "How long does it take?"
-        a: "A checked shortlist takes days. Searches start up to 8 weeks before you arrive. We won’t book an unseen flat tonight."
+        a: "We can’t promise a date. It depends on your dates, your budget and what landlords accept."
       - id: "how_viewing"
         q: "What if I can’t come to a viewing?"
-        a: "One of us views the flat in person or checks it live on video, and you get the video."
+        a: "One of us checks the home in person or by live video, and tells you which method was used."
       - id: "how_area"
         q: "Do you work outside Warsaw?"
-        a: "No. We work in Warsaw only, so every viewing in the city can be done in person."
+        a: "No. We search in Warsaw only."
       - id: "how_shortest"
         q: "What’s the shortest stay?"
-        a: "4 months for students, 3 months for professionals. We don’t do stays under a month."
+        a: "Four months for students and three months for professionals."
 
 about:
   meta:
-    title: "About Doorstep: who we are and how to check us"
-    description: "Doorstep was founded in autumn 2026 by six Lazarski University students who searched for housing in Warsaw from abroad. Who we are, and how to check us."
+    title: "About Doorstep Warsaw | Doorstep"
+    description: "Meet the idea behind a fictional Warsaw housing search project by six Lazarski University students and learn why we focus on checks."
   hero:
-    eyebrow: "About us"
-    title: "We built the service we would have paid for."
+    eyebrow: "About the project"
+    title: "About Doorstep Warsaw"
     story:
-      - "Two months before this semester, one of us{? ([[fill:story_founder]])?} had a flat in Warsaw confirmed. It was cancelled at short notice, leaving two weeks to find a new one from abroad. The new room turned up by chance, in a newly opened student residence, after days of stress."
-      - "The rest of us had versions of the same story: ads only in Polish, listings that vanished, and nobody to ask whether an offer was genuine."
-      - "Doorstep was founded in autumn 2026 by six students at Lazarski University: three on Erasmus exchange, three in full-time degree programmes. We are not trading yet."
+      - "Doorstep is a fictional housing search for Warsaw, designed by six Lazarski University students."
+  answer:
+    title: "Why did we design this service?"
+    sub: "What happened before term?"
+    text: "One founder lost a confirmed flat shortly before term. We designed a way to compare homes from abroad. This is a student project, independent of the university."
+    links:
+      - {label: "Explore the process", href: "[[url:how]]"}
+      - {label: "Contact status", href: "[[url:contact]]"}
   team:
     title: "The six of us"
-    intro: "One of us handles your case from your first message to your keys."
-    role: "Role"
-    languages: "Languages"
-    languages_line: "Between us we speak [[confirm:languages]]."
+    intro: "Three of us came to Lazarski University on an Erasmus exchange and three study there full time. We had met the same problems: ads only in Polish, listings that vanished, and nobody to ask whether an offer was genuine."
   check:
     title: "Check us"
-    intro: "Polish law requires a rental intermediary to have a registered business and OC liability insurance. Both are in place before our first paid case."
+    intro: "Our own experience explains the idea. It does not prove that people would pay for the service."
     rows:
-      - {k: "Legal name", v: "[[fill:legal_name]] {?([[fill:legal_form]])?}"}
-      - {k: "NIP", v: "[[fill:nip]]"}
-      - {k: "REGON", v: "[[fill:regon]]"}
-      - {k: "KRS / CEIDG", v: "[[fill:krs_or_ceidg]]"}
-      - {k: "Registered address", v: "[[fill:registered_address]]"}
-      - {k: "OC insurance", v: "[[fill:oc_insurer]], policy [[fill:oc_policy]]"}
+      - {k: "Status", v: "Fictional university project"}
+      - {k: "Registration", v: "None to show. The project does not trade"}
+      - {k: "Insurance", v: "None to show"}
+      - {k: "Bookings and enquiries", v: "Not accepted"}
   lazarski:
     title: "Lazarski University"
     text:
-      - "We met as students at Lazarski University in Warsaw. Doorstep is our own business, not a university service."
+      - "We study at Lazarski University in Warsaw. The project is independent, and the university does not endorse it."
   notfor:
-    title: "Who we’re not for"
+    title: "Who the service is not for"
     items:
       - "People who need a bed for less than a month"
       - "People who want the cheapest possible offer and will skip the checking"
       - "Companies with their own relocation department"
-      - "Landlords who won’t let us see the flat or won’t sign a written contract"
+      - "Landlords who won’t allow a check or a written contract"
 
 start:
   meta:
-    title: "Start your search | Doorstep"
-    description: "Send your dates, budget and campus or workplace. A named person replies, and we come back with three to five checked options in Warsaw."
+    title: "Doorstep search brief | Doorstep"
+    description: "Preview the dates, budget and location requested for a Warsaw housing search. This demo cannot send an enquiry."
   hero:
-    eyebrow: "Start your search"
-    title: "Tell us once. We do the searching."
-    lead: "Your dates, your budget and where you need to be. A named person reads it."
+    eyebrow: "Preview"
+    title: "Doorstep search brief"
+    lead: "See what a housing search in Warsaw would ask you."
+  answer:
+    title: "What would I need?"
+    sub: "Can I send this form?"
+    text: "Prepare your dates, monthly budget and campus or workplace. This preview does not send anything. Please leave personal fields blank."
+    links:
+      - {label: "Student details", href: "[[url:students]]"}
+      - {label: "Work moves", href: "[[url:professionals]]"}
   next:
-    title: "What happens next"
+    title: "How a search would continue"
     items:
-      - "A named person reads your brief and replies."
-      - "We search, visit or video-check each option, and send you three to five."
-      - "You choose and sign. [[confirm:pay_on_signing]]."
-    reply: "{?Reply time: [[fill:reply_time]]?}"
-    wa_text: "Rather send a message?"
+      - "We compare homes that fit your dates, budget and location."
+      - "We check three to five of them in person or by live video, and name the method for each."
+      - "You choose. The fee is due only when you sign a lease."
+    wa_text: "Looking for a chat?"
 
 contact:
   meta:
-    title: "Contact Doorstep: WhatsApp, email or a call"
-    description: "Message us on WhatsApp, write an email or book a call. We work in Warsaw only, and every viewing in the city can be done in person."
+    title: "Contact Doorstep Warsaw | Doorstep"
+    description: "Check the current contact status of this university demonstration before sharing any personal details."
   hero:
     eyebrow: "Contact"
-    title: "Talk to a person."
-    lead: "Message us on WhatsApp, email us for anything you want in writing, or book a call."
-  channels:
-    title: "How to reach us"
-    email: "Email"
-    phone: "Phone"
-    call: "Call"
-    call_link: "Book a call"
-    hours: "When we answer"
-    reply: "Reply time"
-    languages: "Languages: [[confirm:languages]]."
+    title: "Contact Doorstep Warsaw"
+    lead: "This page shows which contact channels are open."
+  answer:
+    title: "Can I send a message?"
+    sub: "Is WhatsApp available?"
+    text: "This is a demonstration. We have no verified WhatsApp number or inbox to share. Please do not enter personal details."
+    links:
+      - {label: "See the project", href: "[[url:about]]"}
+      - {label: "Privacy", href: "[[url:privacy]]"}
   map:
-    title: "Where we work"
+    title: "Where the search takes place"
     facade: "Show map of Warsaw (loads Google Maps)"
     nojs: "Map of Warsaw: open it with the link below."
-    caption: "We work in Warsaw only, and every viewing in the city can be done in person."
-    address: "Registered address:"
+    caption: "The project covers Warsaw only."
     open: "Open in Google Maps"
-    iframe_title: "Map: Doorstep works in Warsaw"
+    iframe_title: "Map of Warsaw"
   form:
-    title: "Write to us"
-    text: "A named person replies."
-    no_backend_anchor: "If a form brought you here: our form service is not connected yet, so nothing was sent. Please write to us on WhatsApp or by email."
+    title: "Preview the contact form"
+    text: "This form shows what a message would ask for."
+    no_backend_anchor: "If a form brought you here: nothing was sent. This demonstration does not accept enquiries."
 
 guides:
   meta:
-    title: "Guides to renting in Warsaw | Doorstep"
-    description: "Short, plain guides for people moving to Warsaw: how to spot a fake listing, the words in a Polish rental contract, and your first week."
+    title: "Renting in Warsaw from abroad | Doorstep"
+    description: "Check a listing, understand Polish rental terms and prepare for handover with three short Warsaw guides."
     crumb: "Guides"
   hero:
     eyebrow: "Guides"
-    title: "Renting in Warsaw, explained plainly."
-    lead: "Short guides we wish we’d had when we arrived. Share them with your group."
-  list_title: "All guides"
+    title: "Renting in Warsaw from abroad"
+    lead: "Three short guides for the time before you sign and the week you move in."
+  answer:
+    title: "Where should I start?"
+    sub: "Have you already found a room?"
+    text: "Start with the listing check. Then compare monthly costs and save the handover checklist for your first week."
+    links:
+      - {label: "Check a listing", href: "[[url:guide_fake]]"}
+      - {label: "Compare costs", href: "[[url:guide_words]]"}
   read: "Read the guide"
   items:
     - page: "guide_fake"
       label: "Guide · 5 signs"
-      title: "How to spot a fake Warsaw listing"
-      text: "Five patterns, and what to do instead."
+      title: "Check a listing"
+      text: "Five warning signs, and what to do instead."
     - page: "guide_words"
       label: "Guide · 8 words"
-      title: "Words in your Polish rental contract"
-      text: "[[pl:Czynsz]], [[pl:kaucja]], [[pl:umowa najmu]] and five more, each explained once."
+      title: "Understand rental terms"
+      text: "[[pl:Czynsz]], [[pl:kaucja]], [[pl:umowa najmu]] and five more, grouped by when you pay."
     - page: "guide_first"
-      label: "Sheet · first week"
-      title: "Your first week"
-      text: "Keys, meters, internet, bills and registration, on one page."
+      label: "Checklist · first week"
+      title: "Prepare for handover"
+      text: "What to record on the day you get the keys."
   soft_cta:
-    title: "Rather have someone do it for you?"
-    text: "Tell us your dates, budget and campus. We’ll come back with three to five checked options."
+    title: "Rather compare checked options?"
+    text: "See how the search works for your situation."
     links:
       - {page: "students", label: "For students"}
       - {page: "parents", label: "For parents"}
@@ -998,14 +925,21 @@ guides:
 
 guide_fake:
   meta:
-    title: "How to spot a fake Warsaw rental listing | Doorstep"
-    description: "Five patterns fake rental listings in Warsaw share, and what to do instead. One rule above all: never send a deposit for a flat nobody has seen."
+    title: "Student housing scams in Warsaw | Doorstep"
+    description: "Asked for a deposit before a viewing? Compare the address, live walkthrough and written terms before deciding what to do next."
     crumb: "Fake listings"
   hero:
     eyebrow: "Guide"
-    title: "How to spot a fake Warsaw listing"
-    lead: "Searching from abroad, you can’t stand in the flat. These are the patterns to look out for, and what to do instead."
-    review: "[[confirm:fake_listing_patterns]]"
+    title: "Student housing scams in Warsaw and how to check a listing"
+    lead: "Searching from abroad, you can’t stand in the flat. These checks help before you pay anything."
+  answer:
+    title: "What if the photos look genuine?"
+    sub: "Can you check the same room live?"
+    text: "Ask for a live walkthrough and compare the room with the advert. Confirm who can rent it out. Pause if the details conflict."
+    links:
+      - {label: "See our checks", href: "[[url:students]]"}
+      - {label: "Read the glossary", href: "[[url:guide_words]]"}
+  video_note: "A video alone does not show who has the right to rent out a flat. Ask for that separately, in writing."
   sign_label: "Sign"
   instead_label: "What to do instead"
   patterns:
@@ -1013,7 +947,7 @@ guide_fake:
       text:
         - "The landlord asks for a deposit or a reservation fee before anyone has seen the flat, often because many people are interested."
       instead:
-        - "Pay nothing until you, or someone you trust, has been inside or watched a live video. A real landlord can wait for a viewing."
+        - "Pay nothing until you, or someone you trust, has been inside or watched a live video, and you know who can rent the flat out."
     - title: "No live video"
       text:
         - "You ask for a live video call and get excuses, or the same photos again."
@@ -1035,83 +969,109 @@ guide_fake:
       instead:
         - "Keep the conversation where the ad is until you’ve seen the flat, and never pay by a method you can’t trace."
   closing: "Never send a deposit for a flat nobody has seen."
-  source: "Price ranges: Kozminski University, student living costs (May 2026)."
+  source: "Price ranges: Kozminski University, student living costs (May 2026). The other points are general guidance."
   soft_cta:
     title: "Rather have someone check it for you?"
-    text: "Every flat we offer has been visited in person or checked live on video by one of us, before you pay anything."
+    text: "In our model, each option is checked in person or by live video before you decide."
     links:
       - {page: "students", label: "For students"}
       - {page: "parents", label: "For parents"}
 
 guide_words:
   meta:
-    title: "Polish rental contract words, explained | Doorstep"
-    description: "Czynsz, czynsz administracyjny, kaucja, umowa najmu, media and three more: eight words from Polish rental ads and contracts, each in one plain sentence."
+    title: "Polish rental terms | Doorstep"
+    description: "Read a Warsaw rental offer in plain English. See how rent, administration charges, utilities and the deposit affect your budget."
     crumb: "Rental words"
   hero:
     eyebrow: "Guide"
-    title: "Words in your Polish rental contract"
-    lead: "Eight words you will meet in ads and contracts, each explained once."
-    review: "[[confirm:glossary_reviewed]]"
-  words:
+    title: "Polish rental terms in plain English"
+    lead: "Eight words from Polish ads and contracts, grouped by when you pay."
+  answer:
+    title: "Which costs repeat each month?"
+    sub: "What does kaucja mean?"
+    text: "Kaucja means deposit. List it separately. Ask whether the quoted rent already includes building charges and utilities before adding them."
+    links:
+      - {label: "Compare the fee", href: "[[url:how#price]]"}
+      - {label: "Prepare for handover", href: "[[url:guide_first]]"}
+  monthly_title: "Every month"
+  once_title: "Paid once"
+  papers_title: "Which words describe the papers you sign?"
+  monthly:
     - id: "czynsz"
       term: "czynsz"
-      text: "Rent: in ads it usually means what you pay the landlord each month, so check whether the building charge is included."
+      text: "Rent. In ads it usually means what you pay the landlord each month."
     - id: "czynsz-administracyjny"
       term: "czynsz administracyjny"
-      text: "The building charge. It comes on top of the rent, and the price we show you includes it."
-    - id: "kaucja"
-      term: "kaucja"
-      text: "The deposit, usually one month’s rent, paid once and returned when you move out, minus any documented damage."
-    - id: "umowa-najmu"
-      term: "umowa najmu"
-      text: "The rental contract between you and the landlord: check the dates, the notice period and what happens to the deposit."
+      text: "The building charge. Add it only if the quoted rent does not already include it."
     - id: "media"
       term: "media"
-      text: "Utilities, such as electricity, gas, water, heating and internet: check which are in the building charge and which you pay separately."
+      text: "Utilities, such as electricity, gas, water, heating and internet. Some may already be in the rent or the building charge."
+  once:
+    - id: "kaucja"
+      term: "kaucja"
+      text: "The deposit, usually one month’s rent. Ask when and how it is returned, and what can be deducted."
+    - id: "odstepne"
+      term: "odstępne"
+      text: "A one-off payment to take over a flat or its furniture from someone else. Ask what exactly you are paying for."
+  papers:
+    - id: "umowa-najmu"
+      term: "umowa najmu"
+      text: "The rental contract between you and the landlord. Check the dates, the notice period and what happens to the deposit."
     - id: "protokol"
       term: "protokół zdawczo-odbiorczy"
       text: "The handover record: the flat’s condition, meter readings and photos, signed when you move in and again when you move out."
     - id: "najem-okazjonalny"
       term: "najem okazjonalny"
-      text: "A type of rental contract that gives the landlord extra protection; it usually needs a notarised statement from you and an address you could move to."
-    - id: "odstepne"
-      term: "odstępne"
-      text: "A one-off payment to take over a flat or its furniture from someone else: ask what exactly you are paying for."
+      text: "A type of rental contract that gives the landlord extra protection. It usually needs a notarised statement from you and an address you could move to."
   source: "[[pl:Czynsz administracyjny]] and [[pl:kaucja]]: IBB PAS Welcome Center, accommodation guide. The other words: general guidance, not legal advice."
   soft_cta:
-    title: "Rather have it explained in person?"
-    text: "We walk you through your contract in plain English before you sign."
+    title: "Want the costs compared for you?"
+    text: "In our model, we list each cost on its own line before you choose."
     links:
       - {page: "students", label: "For students"}
       - {page: "professionals", label: "For professionals"}
 
 guide_first:
   meta:
-    title: "Your first week in a Warsaw flat | Doorstep"
-    description: "A one-page sheet for your first week in a Warsaw flat: keys and handover, meter readings, internet, bills, registering your address and who to call."
+    title: "Warsaw move-in checklist | Doorstep"
+    description: "Use this first-week checklist to record keys, meter readings, existing damage and any difference from the agreed description."
     crumb: "First week"
   hero:
-    eyebrow: "Sheet"
-    title: "Your first week"
-    lead: "One page for the days after you get the keys."
-    review: ""
+    eyebrow: "Checklist"
+    title: "Warsaw move-in checklist for your first week"
+    lead: "One page for the day you get the keys and the days after."
+  answer:
+    title: "What should I record at handover?"
+    sub: "Which details need a date?"
+    text: "Write down the date, number of keys and meter readings. Photograph any differences and keep the notes with your signed agreement."
+    links:
+      - {label: "Review support", href: "[[url:how]]"}
+      - {label: "More guides", href: "[[url:guides]]"}
+  record_title: "Blank handover record"
+  record:
+    - "Date and time of the handover"
+    - "Number of keys, cards and remotes"
+    - "Each meter: its number and reading"
+    - "Existing damage, with a photo of each item"
+    - "Differences from the agreed description"
+    - "Names and signatures of both sides"
+  next_title: "What comes next?"
   sections:
     - title: "Day one: keys and handover"
       text: "Read the handover record ([[pl:protokół zdawczo-odbiorczy]]) before you sign it."
     - title: "Meter readings and photos"
-      text: "Photograph every meter on the day you move in."
+      text: "Photograph every meter on the day you move in, with the number and the reading visible."
     - title: "Internet"
-      text: ""
+      text: "Ask whether the flat already has a connection, who pays for it and whose name the contract is in."
     - title: "Bills: rent, building charge and utilities"
-      text: ""
+      text: "Write down each payment, who receives it and when it is due. Check which ones the rent already covers."
     - title: "Registering your address"
-      text: ""
+      text: "Ask the local district office ([[pl:urząd dzielnicy]]) whether you need to register, by when and with which documents."
     - title: "Who to call"
-      text: ""
+      text: "Save the landlord’s number and the building manager’s number. The emergency number in Poland is 112."
   soft_cta:
     title: "Still looking for the flat?"
-    text: "Tell us your dates, budget and campus or workplace. We’ll come back with three to five checked options."
+    text: "See how the search works before you choose a home."
     links:
       - {page: "students", label: "For students"}
       - {page: "professionals", label: "For professionals"}
@@ -1119,29 +1079,35 @@ guide_first:
 
 thanks:
   meta:
-    title: "Thank you | Doorstep"
-    description: "We’ve got your message. A named person will reply."
+    title: "Demonstration only | Doorstep"
+    description: "This is a university demonstration. Nothing was sent, and nobody will reply."
   hero:
-    eyebrow: "Sent"
-    title: "Thank you. We’ve got it."
-  messages:
-    default: "A named person from our team will reply."
-    search: "We’ve got your brief. A named person reads it and replies with the next step."
-    call: "We’ve got your call request. We’ll confirm a time by email."
-    proposal: "We’ve got your request. We’ll send a written proposal by email."
-    partner: "We’ve got your enquiry. We’ll reply by email or phone."
-    contact: "We’ve got your message. A named person will reply."
-  reply: "{?We reply within [[fill:reply_time]].?}"
-  guides_link: "Read our guides while you wait"
+    eyebrow: "Demonstration"
+    title: "Nothing was sent"
+    lead: "This is a university demonstration, so nobody will reply."
+  guides_link: "Read the guides"
 
 privacy:
   meta:
-    title: "Privacy policy | Doorstep"
-    description: "How Doorstep handles personal data under RODO (GDPR): who controls it, why we use it, how long we keep it and your rights."
-  title: "Privacy policy"
-  lead: "How we handle your personal data under RODO (GDPR)."
-  body_key: "privacy_policy_body"
-  sections: ["Who controls your data", "Why we use it", "Legal basis", "How long we keep it", "Who receives it", "Your rights"]
+    title: "Doorstep privacy notice | Doorstep"
+    description: "Read the status of the draft privacy information for this student project and find the cookie controls."
+  title: "Doorstep privacy notice"
+  lead: "An interim notice for a student project."
+  answer:
+    title: "Is this notice complete?"
+    sub: "Where are cookie controls?"
+    text: "The privacy notice is still under review. Please leave personal fields blank. You can reopen cookie settings in the footer."
+    links:
+      - {label: "Cookie settings", href: "cookie-settings"}
+      - {label: "About", href: "[[url:about]]"}
+  status: "Not written yet. It needs verified information and a separate review."
+  sections:
+    - {title: "Who controls your data", text: ""}
+    - {title: "Why we use it", text: ""}
+    - {title: "Legal basis", text: ""}
+    - {title: "How long we keep it", text: ""}
+    - {title: "Who receives it", text: ""}
+    - {title: "Your rights", text: ""}
   cookies:
     title: "Cookies and analytics"
     text:
@@ -1151,7 +1117,7 @@ privacy:
     rows:
       - {name: "doorstep_consent (local storage)", when: "When you make a choice in the cookie banner", why: "Remembers your choice and its date", kept: "Until you clear your browser data"}
       - {name: "_ga, _ga_12QPRTB01E (cookies)", when: "Only after you accept analytics", why: "Google Analytics: tells visits and visitors apart with a random number", kept: "Up to 2 years, or until you withdraw"}
-      - {name: "utm_source, utm_medium, utm_campaign, referrer (session storage)", when: "When you arrive", why: "Remembers which link brought you here and adds it to a form you send", kept: "Until you close the tab"}
+      - {name: "utm_source, utm_medium, utm_campaign, referrer (session storage)", when: "When you arrive", why: "Remembers which link brought you here and fills hidden form fields with it. The forms send nothing", kept: "Until you close the tab"}
       - {name: "last_who, brief (session storage)", when: "When you visit a page for students, parents or professionals, or change the search form", why: "Fills in the search form for you: dates, stay, budget, area and type of home. Never your name or contact details", kept: "Until you close the tab"}
     parts:
       - title: "What Google Analytics receives"
@@ -1179,12 +1145,27 @@ privacy:
 
 terms:
   meta:
-    title: "Terms of service | Doorstep"
-    description: "The terms for Doorstep’s housing search in Warsaw: what we provide, the fees and when they are due, what is not included, and liability."
-  title: "Terms of service"
-  lead: "The terms for our housing search."
-  body_key: "terms_body"
-  sections: ["Who we are", "What we provide", "Fees and when they are due", "What is not included", "Cancellation", "Liability", "Complaints"]
+    title: "Doorstep service terms | Doorstep"
+    description: "Review the proposed search fees and exclusions for this fictional project. The demonstration does not accept bookings."
+  title: "Doorstep service terms"
+  lead: "A summary of the model in a fictional project. It does not replace approved terms."
+  answer:
+    title: "Does this demo accept bookings?"
+    sub: "What does the fee exclude?"
+    text: "This project does not take bookings. In the model, the search fee excludes rent, deposits, legal advice and moving costs."
+    links:
+      - {label: "Review fees", href: "[[url:how#price]]"}
+      - {label: "Privacy", href: "[[url:privacy]]"}
+  status: "Not written yet. It needs a separate review."
+  sections:
+    - {title: "Who we are", text: "Six Lazarski University students. The project is fictional and independent of the university."}
+    - {title: "What we provide", text: "In the model: three to five options, each checked in person or by live video, contact with the landlord and a plain-English look at the contract."}
+    - {title: "Fees and when they are due", text: "In the model: 690 PLN for Student Search or 1,290 PLN for Professional Search, due only when a lease is signed."}
+    - {title: "What is not included", text: "Rent, the deposit, legal advice and the move itself."}
+    - {title: "Cancellation", text: ""}
+    - {title: "Liability", text: ""}
+    - {title: "Complaints", text: ""}
+  cookies: ""
 
 notfound:
   title: "Page not found."
