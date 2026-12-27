@@ -1,6 +1,6 @@
 # Test results
 
-Run: 2026-10-19 12:32 · 68 checks · **68 passed, 0 failed** · 36 s
+Run: 2026-12-27 06:01 · 86 checks · **86 passed, 0 failed** · 29 s
 
 
 ## content
@@ -13,8 +13,10 @@ Run: 2026-10-19 12:32 · 68 checks · **68 passed, 0 failed** · 36 s
 | PASS | CHECKLIST.md matches the 89 placeholder keys found on pages |  |
 | PASS | CHECKLIST.md lists every CONFIG item |  |
 | PASS | style.css under 40 KB (33 KB) |  |
-| PASS | site.js under 25 KB (19 KB) |  |
+| PASS | site.js under 25 KB (21 KB) |  |
 | PASS | one h1 per page, no skipped heading levels |  |
+| PASS | SHOW_PLACEHOLDER_HIGHLIGHTS=False: no highlight markup or labels in the output |  |
+| PASS | hidden mode: sentences around empty FILL IN items still read correctly |  |
 
 ## links
 
@@ -39,19 +41,12 @@ Run: 2026-10-19 12:32 · 68 checks · **68 passed, 0 failed** · 36 s
 | PASS | base path /doorstep/: sitemap.xml lists exactly the indexable built pages (32) |  |
 | PASS | base path /doorstep/: sitemap has hreflang alternates for every URL |  |
 
-## content
-
-| Result | Check | Detail |
-|---|---|---|
-| PASS | SHOW_PLACEHOLDER_HIGHLIGHTS=False: no highlight markup or labels in the output |  |
-| PASS | hidden mode: sentences around empty FILL IN items still read correctly |  |
-
 ## a11y
 
 | Result | Check | Detail |
 |---|---|---|
 | PASS | axe-core: zero serious or critical violations on 34 pages × 2 viewports | {} |
-| PASS | axe-core: moderate/minor findings (informational) | {'moderate:landmark-unique': 4, 'moderate:landmark-complementary-is-top-level': 4} |
+| PASS | axe-core: moderate/minor findings (informational) | {'moderate:landmark-unique': 8, 'moderate:landmark-complementary-is-top-level': 4} |
 
 ## keyboard
 
@@ -66,6 +61,34 @@ Run: 2026-10-19 12:32 · 68 checks · **68 passed, 0 failed** · 36 s
 | PASS | valid keyboard submit without a backend shows the FILL IN notice |  |
 | PASS | focus is visible on every element reached by Tab |  |
 | PASS | mobile: no focused element is hidden behind the sticky header or action bar |  |
+
+## consent
+
+| Result | Check | Detail |
+|---|---|---|
+| PASS | all pages and 404: no Google request and no cookie before a choice |  |
+| PASS | all pages and 404: GTM-54QLQVBD loads exactly once after an opt-in, GA4 is never loaded directly |  |
+| PASS | no GTM noscript iframe (it would load without consent) |  |
+| PASS | banner shows on the first visit |  |
+| PASS | Reject: stored with a date, kept across pages and reloads, no request, no cookie, no event queued |  |
+| PASS | 'Cookie settings' reopens the banner and moves focus to it |  |
+| PASS | opting in later loads GTM once, without a replay of earlier clicks |  |
+| PASS | UTMs stay in the address when GTM loads on the landing page |  |
+| PASS | consent defaults to denied; only analytics_storage is ever granted, before GTM starts |  |
+| PASS | accepting twice does not load GTM twice |  |
+| PASS | acceptance is remembered on the next page |  |
+| PASS | withdrawal: page reloads without GTM, GA cookies deleted, no closing hit sent |  |
+| PASS | withdrawal also switches analytics off in other open tabs |  |
+| PASS | going back after a withdrawal does not bring analytics back |  |
+| PASS | settings: maps only loads the map and no GTM |  |
+| PASS | settings: analytics only loads GTM and no map |  |
+| PASS | a choice stored under the old wording is asked again |  |
+| PASS | exactly one English hero link matches the GTM selector, labelled 'Send my dates' |  |
+| PASS | no other page carries that selector, Polish included |  |
+| PASS | site code never sends student_dates_click itself |  |
+| PASS | hero click: one student_dates_click, no second data-layer event, address ends in #brief |  |
+| PASS | no student_dates_click from #brief on load, the submit button, other links or the Polish page |  |
+| PASS | form contents never reach a Google request or the data layer |  |
 
 ## interact
 
@@ -87,14 +110,9 @@ Run: 2026-10-19 12:32 · 68 checks · **68 passed, 0 failed** · 36 s
 | PASS | generate_lead pushed with form_id, persona, lang and no personal data |  |
 | PASS | thanks page shows the message for the search brief |  |
 | PASS | submission includes hidden fields (form_id, utm_*, referrer) and the honeypot |  |
-| PASS | consent banner shows on first visit; nothing loads before a choice |  |
-| PASS | Reject: no GTM/GA requests, choice stored with a date |  |
-| PASS | Reject persists across pages (banner hidden, still no requests) |  |
-| PASS | footer 'Cookie settings' reopens the banner |  |
-| PASS | Accept: GTM loads (verified by network interception) |  |
 | PASS | consent banner does not cover the sticky action bar |  |
-| PASS | JS off: navigation visible, forms have action/method/required, map link works |  |
 | PASS | GSAP loads when motion is allowed; revealed content ends fully visible |  |
+| PASS | JS off: navigation visible, forms have action/method/required, map link works |  |
 | PASS | prefers-reduced-motion: GSAP is not loaded |  |
 
 ## layout

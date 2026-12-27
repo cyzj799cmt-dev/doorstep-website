@@ -97,12 +97,11 @@ CONFIG = {
     "first_week_content": "",
     "privacy_policy_body": "",
     "terms_body": "",
-    "cookie_policy_body": "",
 
     # --- Forms and measurement ------------------------------------------------
     "form_endpoint": "",             # https URL of the form service; all five forms post here
-    "gtm_id": "",                    # GTM-XXXXXXX, or use ga4_id instead
-    "ga4_id": "",                    # G-XXXXXXXXXX
+    "gtm_id": "GTM-54QLQVBD",        # loads only after an analytics opt-in; GA4 is a tag inside this container
+    "ga4_id": "G-12QPRTB01E",        # reference only: switches GA4 off on withdrawal, never loads it
 
     # --- CONFIRM: fees and money (B01 §2) -------------------------------------
     "fee_student": {"value": {"en": "690 PLN", "pl": "690 zł"}, "source": "B01 §2 [H]", "confirmed": False},
@@ -165,7 +164,7 @@ CONFIG = {
 
 # FILL IN items the site can go live without.
 OPTIONAL_FILL = {"capacity_per_intake", "search_console_verification", "gtm_id", "ga4_id",
-                 "booking_url", "viewing_photo", "cookie_policy_body", "instagram", "linkedin"}
+                 "booking_url", "viewing_photo", "instagram", "linkedin"}
 
 # =============================================================================
 # End of CONFIG. Below is the generator.
@@ -676,8 +675,9 @@ def write_checklist(site, path):
               "- [ ] Have the privacy policy, terms and cookie policy written by someone qualified "
               "(RODO/GDPR: controller, purposes, retention, processors including the form service, Google "
               "and WhatsApp/Meta).",
-              "- [ ] Configure the consent banner categories and GA4/GTM (`gtm_id` or `ga4_id`), and mark "
-              "`generate_lead`, `whatsapp_click` and `booking_click` as key events in GA4.",
+              "- [ ] Publish the GTM container (`gtm_id`) after testing it in Preview, and keep every advertising "
+              "tag and Google signals off: the banner does not ask for advertising consent.",
+              "- [ ] Have the cookie information on the privacy pages reviewed; the open points are listed there.",
               "- [ ] Complete business registration and OC insurance before the first paid case (B01 §2), "
               "and put the numbers on the site (`nip`, `regon`, `krs_or_ceidg`, `oc_insurer`, `oc_policy`).",
               "- [ ] Confirm fees as gross prices with 23% VAT (`fees_gross_vat`, `fee_*`).",
@@ -760,8 +760,8 @@ def main():
               + ", ".join(empty))
     if not site.cfg["site_url"]:
         print("WARN   site_url is empty: every page is noindex and robots.txt disallows crawling.")
-    if not (site.cfg["gtm_id"] or site.cfg["ga4_id"]):
-        print("WARN   neither gtm_id nor ga4_id is set: no analytics will load.")
+    if not site.cfg["gtm_id"]:
+        print("WARN   gtm_id is empty: no analytics will load.")
     unconfirmed = [k for k, v in site.cfg.items() if isinstance(v, dict) and not v["confirmed"]]
     if unconfirmed:
         print(f"CONFIRM {len(unconfirmed)} items not yet confirmed (see CHECKLIST.md)")

@@ -88,7 +88,6 @@ common:
     first_week_content: "first-week content"
     privacy_policy_body: "privacy policy text"
     terms_body: "terms of service text"
-    cookie_policy_body: "cookie policy text"
     form_endpoint: "form backend not connected"
     gtm_id: "GTM container ID"
     ga4_id: "GA4 measurement ID"
@@ -148,15 +147,15 @@ common:
     cookie_settings: "Cookie settings"
   consent:
     title: "Cookies"
-    text: "We'd like to measure which pages help people find a home. Nothing loads until you choose."
+    text: "If you accept, we measure visits with Google Analytics and load Google Maps on the contact page. Nothing loads until you choose."
     privacy_link: "How we handle data"
     accept: "Accept"
     reject: "Reject"
     settings: "Settings"
     analytics: "Analytics"
-    analytics_hint: "Anonymous visit counts (Google Analytics)."
-    marketing: "Maps and marketing"
-    marketing_hint: "Loads Google Maps and lets us measure our ads."
+    analytics_hint: "Visit statistics from Google Analytics, loaded through Google Tag Manager. Sets cookies. No advertising."
+    maps: "Maps"
+    maps_hint: "Loads Google Maps on the contact page."
     save: "Save my choice"
   checked_card:
     stamp_person: "Checked in person"
@@ -1142,7 +1141,41 @@ privacy:
   title: "Privacy policy"
   lead: "How we handle your personal data under RODO (GDPR)."
   body_key: "privacy_policy_body"
-  sections: ["Who controls your data", "Why we use it", "Legal basis", "How long we keep it", "Who receives it", "Your rights", "Cookies"]
+  sections: ["Who controls your data", "Why we use it", "Legal basis", "How long we keep it", "Who receives it", "Your rights"]
+  cookies:
+    title: "Cookies and analytics"
+    text:
+      - "We use Google Tag Manager to load Google Analytics 4. Both stay off until you accept analytics, and your browser sends nothing to Google Tag Manager or Google Analytics before that."
+      - "The table shows what the site can store in your browser."
+    head: ["Name", "When it is set", "What it is for", "How long it stays"]
+    rows:
+      - {name: "doorstep_consent (local storage)", when: "When you make a choice in the cookie banner", why: "Remembers your choice and its date", kept: "Until you clear your browser data"}
+      - {name: "_ga, _ga_12QPRTB01E (cookies)", when: "Only after you accept analytics", why: "Google Analytics: tells visits and visitors apart with a random number", kept: "Up to 2 years, or until you withdraw"}
+      - {name: "utm_source, utm_medium, utm_campaign, referrer (session storage)", when: "When you arrive", why: "Remembers which link brought you here and adds it to a form you send", kept: "Until you close the tab"}
+      - {name: "last_who, brief (session storage)", when: "When you visit a page for students, parents or professionals, or change the search form", why: "Fills in the search form for you: dates, stay, budget, area and type of home. Never your name or contact details", kept: "Until you close the tab"}
+    parts:
+      - title: "What Google Analytics receives"
+        text:
+          - "If you accept analytics, Google Analytics receives the pages you open, the campaign parameters in the link you used, clicks such as “Send my dates”, and technical data such as browser and device type. Google processes your IP address when your browser connects."
+          - "We do not send what you type into our forms to Google Analytics."
+      - title: "Advertising stays off"
+        text:
+          - "We don’t ask for advertising consent, and the site tells Google that advertising storage, advertising user data and ad personalisation are denied."
+      - title: "Google Maps"
+        text:
+          - "The map on the contact page loads from Google only if you allow maps or press the map button. Google may then set its own cookies."
+      - title: "How to change your mind"
+        text:
+          - "Open “Cookie settings” in the footer at any time. If you withdraw analytics, we delete the Google Analytics cookies in this browser and reload the page without Google Tag Manager. This does not delete data Google Analytics has already received."
+    review_title: "Still to be reviewed"
+    review_intro: "This section describes how the site works. These points need an answer from the team or a lawyer before the policy is complete:"
+    review:
+      - "Who the data controller is, and how to contact them"
+      - "The legal basis for each purpose"
+      - "How long Google Analytics keeps the data (a setting in the Google Analytics property)"
+      - "The data processing terms with Google, and transfers outside the European Economic Area"
+      - "Whether the campaign and referrer values kept for the session need consent"
+      - "How to exercise your rights, and how to complain to the supervisory authority"
 
 terms:
   meta:

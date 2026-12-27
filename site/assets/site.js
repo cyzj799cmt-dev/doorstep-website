@@ -19,7 +19,9 @@
   }
   var local = store('localStorage'), session = store('sessionStorage');
 
-  /* ---------- Measurement: Consent Mode v2, everything denied before any tag ---------- */
+  /* ---------- Measurement: Google Tag Manager only, and only after an analytics opt-in.
+     GA4 runs as a tag inside the GTM container, so nothing here loads or configures it.
+     Advertising storage is denied by default and never updated. ---------- */
   w.dataLayer = w.dataLayer || [];
   function gtag() { w.dataLayer.push(arguments); }
   w.gtag = w.gtag || gtag;
@@ -28,55 +30,60 @@
     analytics_storage: 'denied', functionality_storage: 'denied',
     personalization_storage: 'denied', security_storage: 'granted', wait_for_update: 500
   });
-  var tagsLoaded = false, ga4Direct = false;
+  var tagsLoaded = false, analyticsOn = false;
 
+  // Events before an opt-in are dropped, not queued: GTM would replay a queue when it loads.
   function track(event, params) {
+    if (!analyticsOn) return;
     var o = { event: event };
     for (var k in params) { if (params.hasOwnProperty(k)) o[k] = params[k]; }
     w.dataLayer.push(o);
-    if (ga4Direct) w.gtag('event', event, params);
-  }
-
-  function inject(src) {
-    var s = d.createElement('script');
-    s.async = true; s.src = src; d.head.appendChild(s);
   }
 
   function loadTags() {
-    if (tagsLoaded) return;
-    if (ds.gtm) {
-      w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-      inject('https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(ds.gtm));
-    } else if (ds.ga4) {
-      inject('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ds.ga4));
-      w.gtag('js', new Date());
-      w.gtag('config', ds.ga4);
-      ga4Direct = true;
-    } else {
-      return;
-    }
+    if (tagsLoaded || !ds.gtm) return;
     tagsLoaded = true;
+    w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+    var s = d.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(ds.gtm);
+    d.head.appendChild(s);
+  }
+
+  function clearAnalyticsCookies() {
+    var parts = location.hostname.split('.');
+    d.cookie.split(';').forEach(function (c) {
+      var name = c.split('=')[0].trim();
+      if (!/^_(ga|gid|gat)/.test(name)) return;
+      var gone = name + '=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+      d.cookie = gone;
+      for (var i = 0; i < parts.length; i++) d.cookie = gone + '; domain=.' + parts.slice(i).join('.');
+    });
   }
 
   /* ---------- Consent banner ---------- */
-  var CONSENT_KEY = 'doorstep_consent';
+  // Version 2: "marketing" became "maps", and analytics means GA4 through GTM. Older choices are asked again.
+  var CONSENT_KEY = 'doorstep_consent', CONSENT_V = 2;
   var banner = $('#consent');
 
   function readConsent() {
     try {
       var c = JSON.parse(local.get(CONSENT_KEY));
-      return c && c.v === 1 ? c : null;
+      return c && c.v === CONSENT_V ? c : null;
     } catch (e) { return null; }
   }
 
+  function setAnalytics(on) {
+    analyticsOn = on;
+    // Google's opt-out switch: stops GA4 hits, including the one sent when a page closes
+    if (ds.ga4) w['ga-disable-' + ds.ga4] = !on;
+    if (on || tagsLoaded) w.gtag('consent', 'update', { analytics_storage: on ? 'granted' : 'denied' });
+    if (on) loadTags(); else clearAnalyticsCookies();
+  }
+
   function applyConsent(c) {
-    var ad = c.marketing ? 'granted' : 'denied';
-    w.gtag('consent', 'update', {
-      analytics_storage: c.analytics ? 'granted' : 'denied',
-      ad_storage: ad, ad_user_data: ad, ad_personalization: ad, functionality_storage: ad
-    });
-    if (c.analytics || c.marketing) loadTags();
-    if (c.marketing) loadMap(false);
+    setAnalytics(!!(c && c.analytics));
+    if (c && c.maps) loadMap(false);
   }
 
   function showBanner(focus) {
@@ -84,7 +91,7 @@
     banner.hidden = false;
     var c = readConsent();
     $('#consent-analytics').checked = !!(c && c.analytics);
-    $('#consent-marketing').checked = !!(c && c.marketing);
+    $('#consent-maps').checked = !!(c && c.maps);
     html.style.setProperty('--consent-h', banner.offsetHeight + 'px');
     if (focus) $('[data-consent=reject]', banner).focus();
   }
@@ -95,11 +102,13 @@
     html.style.removeProperty('--consent-h');
   }
 
-  function saveConsent(analytics, marketing) {
-    var c = { v: 1, analytics: !!analytics, marketing: !!marketing, date: new Date().toISOString() };
+  function saveConsent(analytics, maps) {
+    var c = { v: CONSENT_V, analytics: !!analytics, maps: !!maps, date: new Date().toISOString() };
+    var withdrawn = tagsLoaded && !c.analytics;
     local.set(CONSENT_KEY, JSON.stringify(c));
     applyConsent(c);
     hideBanner();
+    if (withdrawn) location.reload(); // a loaded container cannot be unloaded, so start clean without it
   }
 
   if (banner) {
@@ -109,7 +118,7 @@
       var act = b.getAttribute('data-consent');
       if (act === 'accept') saveConsent(true, true);
       else if (act === 'reject') saveConsent(false, false);
-      else if (act === 'save') saveConsent($('#consent-analytics').checked, $('#consent-marketing').checked);
+      else if (act === 'save') saveConsent($('#consent-analytics').checked, $('#consent-maps').checked);
       else if (act === 'settings') {
         var panel = $('#consent-settings'), open = panel.hidden;
         panel.hidden = !open;
@@ -123,6 +132,13 @@
   });
   var stored = readConsent();
   if (stored) applyConsent(stored); else showBanner(false);
+  // Withdrawn in another tab, or before coming back to a page kept in the back/forward cache
+  function syncWithdrawal() {
+    var c = readConsent();
+    if (analyticsOn && !(c && c.analytics)) setAnalytics(false);
+  }
+  w.addEventListener('storage', syncWithdrawal);
+  w.addEventListener('pageshow', function (e) { if (e.persisted) syncWithdrawal(); });
 
   /* ---------- Mobile menu and partners disclosure ---------- */
   var menuBtn = $('.menu-toggle'), nav = $('#main-nav');
@@ -182,7 +198,8 @@
     if (a.hasAttribute('data-door')) {
       track('door_click', { persona: a.getAttribute('data-door'), position: Number(a.getAttribute('data-position')) });
     }
-    if (a.hasAttribute('data-cta')) {
+    // The students hero link is measured by a click trigger inside GTM (student_dates_click), so it is not sent twice
+    if (a.hasAttribute('data-cta') && !a.matches('a[href="#brief"][data-cta="send_dates"][data-loc="hero"]')) {
       track('cta_click', { cta_id: a.getAttribute('data-cta'), page: page, persona: persona, location: a.getAttribute('data-loc') || '' });
     }
     if (/^https:\/\/wa\.me\//.test(href)) track('whatsapp_click', base);

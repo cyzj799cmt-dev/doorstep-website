@@ -35,6 +35,7 @@
             <li><a class="text-link" href="{{ url(door.page, code) }}">{{ door.link }} {{ ui.icon('arrow', 'arrow') }}</a></li>
             {% endfor %}
             <li><a class="text-link" href="{{ url('home', code) }}">{{ d.notfound.home }} {{ ui.icon('arrow', 'arrow') }}</a></li>
+            <li class="js-only"><button type="button" class="linklike" data-consent-open>{{ d.common.footer.cookie_settings }}</button></li>
           </ul>
         </div>
         {% endfor %}

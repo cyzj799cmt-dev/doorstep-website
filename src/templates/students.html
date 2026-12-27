@@ -9,7 +9,8 @@
       <h1 id="h1">{{ c.hero.title }}</h1>
       <p class="lead">{{ t(c.hero.lead) }}</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#brief" data-cta="send_dates" data-loc="hero">{{ c.hero.cta }}</a>
+        {# GTM's student_dates_click trigger matches the English link by these exact attributes. Polish gets its own id. #}
+        <a class="btn btn-primary" href="#brief" data-cta="{{ 'send_dates' if lang == 'en' else 'send_dates_pl' }}" data-loc="hero">{{ c.hero.cta }}</a>
         {{ ui.whatsapp_button(c.hero.cta_wa, 'hero') }}
       </div>
     </div>
