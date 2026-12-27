@@ -8,6 +8,10 @@
       {{ ui.eyebrow(c.hero.eyebrow) }}
       <h1 id="h1">{{ c.hero.title }}</h1>
       <p class="lead">{{ t(c.hero.lead) }}</p>
+      <section class="answer-inline" aria-labelledby="answer-h">
+        <h2 id="answer-h">{{ c.answer.title }}</h2>
+        {{ ui.answer_body(c.answer) }}
+      </section>
       {{ forms.search_brief('full') }}
     </div>
     <aside class="start-aside" aria-labelledby="next-h">
@@ -15,7 +19,6 @@
       <ol class="next-list">
         {% for n in c.next['items'] %}<li>{{ t(n) }}</li>{% endfor %}
       </ol>
-      {{ ui.para(c.next.reply) }}
       <p class="small">{{ c.next.wa_text }} {{ ui.whatsapp_link(common.cta.whatsapp_short, 'start') }}</p>
     </aside>
   </div>

@@ -400,6 +400,7 @@
   $$('form[data-form]').forEach(function (form) {
     var formId = form.getAttribute('data-form'), started = false, t0 = Date.now();
     form.noValidate = true;
+    $('.btn-submit', form).disabled = false; // off in the HTML while no endpoint is set
     ['utm_source', 'utm_medium', 'utm_campaign', 'referrer'].forEach(function (k) {
       var el = form.elements[k];
       if (el) el.value = session.get(k) || '';
@@ -431,8 +432,7 @@
       if (elapsed < MIN_FILL_MS) { setStatus(form, status.getAttribute('data-failed')); return; }
       var endpoint = form.getAttribute('data-endpoint');
       if (!endpoint) {
-        var label = body.getAttribute('data-fill-label'), msg = status.getAttribute('data-no-backend');
-        setStatus(form, label ? '<mark class="ph ph-fill" data-ph="form_endpoint">' + label + ': ' + msg + '</mark>' : msg);
+        setStatus(form, status.getAttribute('data-no-backend'));
         return;
       }
       var btn = $('.btn-submit', form);
@@ -452,12 +452,6 @@
         });
     });
   });
-
-  /* ---------- Thank-you page: message for ?form= ---------- */
-  var which = q.get('form');
-  if (which && $('[data-thanks-for="' + which + '"]')) {
-    $$('[data-thanks-for]').forEach(function (el) { el.hidden = el.getAttribute('data-thanks-for') !== which; });
-  }
 
   /* ---------- Minimal GSAP: below-the-fold reveals and a stamp press. Skipped for reduced motion. ---------- */
   var reduce = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;

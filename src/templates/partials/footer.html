@@ -12,11 +12,8 @@
       <h2 id="footer-help-h" class="footer-h">{{ f.help_title }}</h2>
       <ul class="plain">
         <li>{{ ui.whatsapp_link(f.whatsapp_label, 'footer') }}</li>
-        {% set em = ui.email_link('footer') %}{% if em | trim %}<li>{{ em }}</li>{% endif %}
         <li><a href="{{ url('contact') }}">{{ f.contact_page }}</a></li>
-        {% set hours = t(f.hours) %}{% if hours %}<li class="small">{{ hours }}</li>{% endif %}
       </ul>
-      <p class="small">{{ t(f.languages) }}</p>
     </section>
     <nav class="footer-nav" aria-labelledby="footer-nav-h">
       <h2 id="footer-nav-h" class="footer-h">{{ f.nav_title }}</h2>

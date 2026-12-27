@@ -18,20 +18,22 @@
   </div>
 </section>
 
-{# 2. The four questions: L2 (pain: fake offers, deposit before viewing), L4 (12-month minimums),
-      L3 (pain: unknown add-on costs), L5 (pain: distance to campus) #}
+{# 2. L4 (12-month minimums): the landlord confirms both dates #}
+<div id="short">{{ ui.answer(c.answer) }}</div>
+
+{# 3. Three checks: L2 (fake offers), L4 (dates), L3 (unknown add-on costs). The example stays blank. #}
 <section class="section section-plaster" aria-labelledby="q-h">
   <div class="wrap">
-    <h2 id="q-h">{{ c.questions.title }}</h2>
-    <div class="qa-grid">
-      {% for q in c.questions['items'] %}
+    <h2 id="q-h">{{ c.checks.title }}</h2>
+    <div class="qa-grid checks">
+      {% for q in c.checks['items'] %}
       <article class="qa" id="{{ q.id }}" data-reveal>
-        <h3>{{ t(q.q) }}</h3>
-        {{ ui.paras(q.a) }}
-        {% if q.link %}<p><a class="text-link" href="{{ url(q.link.page) }}">{{ q.link.label }} {{ ui.icon('arrow', 'arrow') }}</a></p>{% endif %}
-        {% if q.id == 'cost' %}{{ ui.checked_card('video') }}{% endif %}
+        <h3>{{ q.title }}</h3>
+        <p><span class="mono-label">{{ c.checks.method }}</span><br>{{ q.method }}</p>
+        <p>{{ q.text }}</p>
       </article>
       {% endfor %}
+      <div data-reveal>{{ ui.checked_card('video') }}</div>
     </div>
   </div>
 </section>
@@ -64,7 +66,7 @@
 
 {# 6. Named contact: B01 non-negotiable "a named person on every case" #}
 <section class="section section-plaster" aria-label="{{ c.contact.title }}">
-  <div class="wrap narrow">{{ ui.named_contact(c.contact, 'team_contact_students') }}</div>
+  <div class="wrap narrow">{{ ui.named_contact(c.contact) }}</div>
 </section>
 
 {# 7. FAQ: L4, legal advice, languages, no home no fee, paying from abroad #}

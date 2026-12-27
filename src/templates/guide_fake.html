@@ -1,6 +1,11 @@
 {% extends "guide_base.html" %}
 {% block guide %}
 {# L2, K1; pain: fake offers, deposit before viewing. Calm language, no capitals, no percentages. #}
+<section aria-labelledby="answer-h">
+  <h2 id="answer-h">{{ c.answer.title }}</h2>
+  {{ ui.answer_body(c.answer) }}
+  <p class="note">{{ c.video_note }}</p>
+</section>
 <ol class="patterns">
   {% for p in c.patterns %}
   <li data-reveal>

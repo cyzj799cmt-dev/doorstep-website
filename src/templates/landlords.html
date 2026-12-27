@@ -9,13 +9,15 @@
       <h1 id="h1">{{ c.hero.title }}</h1>
       <p class="lead">{{ t(c.hero.lead) }}</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#partnership" data-cta="partnership" data-loc="hero">{{ common.cta.partnership }}</a>
+        <a class="btn btn-primary" href="#partnership" data-cta="partnership" data-loc="hero">{{ c.hero.cta }}</a>
         {{ ui.email_button(c.hero.cta_email, 'hero') }}
       </div>
     </div>
     <div class="hero-side">{{ ui.record(c.hero.record, common.record_title) }}</div>
   </div>
 </section>
+
+{{ ui.answer(c.answer) }}
 
 {# 2. Terms in plain numbers: P2; pain: platform fees for enquiries that never sign #}
 <section class="section section-plaster" aria-labelledby="terms-h">
@@ -73,7 +75,7 @@
     <h2 id="partner-h">{{ c.form.title }}</h2>
     <p>{{ c.form.text }}</p>
     {{ forms.partnership() }}
-    {{ ui.named_contact(c.contact, 'team_contact_partners') }}
+    {{ ui.named_contact(c.contact) }}
   </div>
 </section>
 {% endblock %}

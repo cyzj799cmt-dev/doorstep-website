@@ -1,11 +1,21 @@
 {% extends "guide_base.html" %}
 {% block guide %}
-{# Role 6: post-sale support. L (stage 4 bills), M4 (setup admin), K4 (who to call). Skeleton only. #}
-{% for s in c.sections %}
-<section class="sheet-section" aria-labelledby="fw-{{ loop.index }}">
-  <h2 id="fw-{{ loop.index }}">{{ s.title }}</h2>
+{# Role 6: post-sale support. L (stage 4 bills), M4 (setup admin), K4 (who to call). #}
+{% macro part(s, n) %}
+<section class="sheet-section" aria-labelledby="fw-{{ n }}">
+  <h3 id="fw-{{ n }}">{{ s.title }}</h3>
   {{ ui.para(s.text) }}
-  {{ ui.para('[[fill:first_week_content]]') }}
 </section>
-{% endfor %}
+{% endmacro %}
+<section aria-labelledby="answer-h">
+  <h2 id="answer-h">{{ c.answer.title }}</h2>
+  {{ ui.answer_body(c.answer) }}
+  <h3>{{ c.record_title }}</h3>
+  {{ ui.bullets(c.record) }}
+  {% for s in c.sections[:2] %}{{ part(s, loop.index) }}{% endfor %}
+</section>
+<section aria-labelledby="next-h">
+  <h2 id="next-h">{{ c.next_title }}</h2>
+  {% for s in c.sections[2:] %}{{ part(s, loop.index + 2) }}{% endfor %}
+</section>
 {% endblock %}

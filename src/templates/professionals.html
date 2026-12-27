@@ -17,6 +17,8 @@
   </div>
 </section>
 
+{{ ui.answer(c.answer) }}
+
 {# 2. Stated before you ask: M2; pain: high commission, 12-month minimums, landlords hesitant about foreigners #}
 <section class="section section-plaster" aria-labelledby="stated-h">
   <div class="wrap">
@@ -43,7 +45,7 @@
       <h2 id="view-h">{{ c.view.title }}</h2>
       {{ ui.paras(c.view.text) }}
     </div>
-    <div data-reveal>{{ ui.checked_card('video', deposit=True) }}</div>
+    <div data-reveal>{{ ui.checked_card('video') }}</div>
   </div>
 </section>
 
@@ -87,7 +89,7 @@
   <div class="wrap narrow">
     <h2 id="hr-h">{{ c.hr.title }}</h2>
     <p>{{ c.hr.text }}</p>
-    {{ ui.named_contact(c.contact, 'team_contact_professionals') }}
+    {{ ui.named_contact(c.contact) }}
   </div>
 </section>
 
